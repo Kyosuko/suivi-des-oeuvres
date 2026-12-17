@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suivi des œuvres</title>
+<meta name="description" content="Suivi quotidien en groupe : istighfar, prières à l'heure, Coran, tahajjud, salawat et sadaqa.">
+<meta name="theme-color" content="#0c4438">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Œuvres">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Figtree:wght@400;600;700&family=Amiri:wght@400;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2eee5,#08110f);--ink:light-dark(#14201c,#ece6d6);--mut:light-dark(#5b6963,#97a59d);--card:light-dark(#fffdf8,#111d1a);--card2:light-dark(#f7f3ea,#162420);--line:light-dark(#e2dacb,#22332d);--em:#0e4d40;--em2:light-dark(#13806a,#36b394);--gold:light-dark(#b4882c,#e0b65a);--acc:light-dark(#d4532a,#f0805a);--night:#0a1f2e;--soft:light-dark(#e6f1ec,#11302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Figtree,sans-serif;line-height:1.1;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:disabled{cursor:default;opacity:.45}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+a{color:var(--em2)}
+.ar{font-family:Amiri,serif;direction:rtl}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 10px 30px -18px rgba(0,0,0,.25)}
+.mut{color:var(--mut)}.sm{font-size:14px}.xs{font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:600;white-space:nowrap}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em2),var(--gold));border-radius:99px;transition:width .4s}
+.btn{padding:10px 16px;border-radius:14px;background:var(--soft);font-weight:600}
+.btn.pri{background:var(--em);color:#fff}.btn.gold{background:var(--gold);color:#1a1408}.btn.acc{background:var(--acc);color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+@media(min-width:900px){.app{grid-template-columns:230px minmax(0,1fr)}}
+.side{display:none}
+@media(min-width:900px){.side{display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;padding:22px 14px;background:linear-gradient(180deg,#0c3f35,#0a1f2e);color:#e9e2cf}}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Outfit,sans-serif;margin:0 6px 22px}
+.side a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;color:#d8d2bf;text-decoration:none;font-weight:600}
+.side a[aria-current]{background:rgba(255,255,255,.12);color:#fff}
+.side a svg,.tabs a svg{width:22px;height:22px;flex:none}
+.side .foot{margin-top:auto;font-size:13px;opacity:.75;padding:0 8px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:light-dark(rgba(255,253,248,.92),rgba(10,22,20,.92));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:600}
+.tabs a[aria-current]{color:var(--em2)}
+.tabs a svg{box-sizing:content-box;padding:3px 14px;border-radius:99px;transition:background .2s}.tabs a[aria-current] svg{background:var(--soft)}
+@media(min-width:900px){.tabs{display:none}}
+.main{padding-bottom:90px}@media(min-width:900px){.main{padding-bottom:40px}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}@media(min-width:900px){.wrap{padding:0 32px}}
+.vh{margin:4px 0 18px}.vh h2{font-size:clamp(26px,4vw,34px)}.vh p{margin:4px 0 0;color:var(--mut)}
+section[data-v]{display:none}section[data-v].show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#sync{position:fixed;right:14px;bottom:86px;z-index:30;font-size:13px;padding:6px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);opacity:0;transition:opacity .3s;pointer-events:none}
+@media(min-width:900px){#sync{bottom:16px}}
+#sync.on{opacity:1}#sync.err{color:var(--acc);opacity:1}
+#demo{display:none;background:var(--acc);color:#fff;font-size:14px;padding:8px 16px;text-align:center}
+</style>
+<style>
+#auth{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:24px;background:radial-gradient(120% 90% at 85% 0%,#1d6b5a 0%,transparent 55%),linear-gradient(160deg,#0c4438 0%,#0a2a33 55%,#0a1b2a 100%);color:#f1ead6;overflow:auto}
+#auth.on{display:grid}
+#auth .box{width:min(100%,400px);display:grid;gap:12px}
+#auth h1{font-size:34px}
+#auth .ar{font-size:24px;color:#f3cf7a}
+#auth input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+#auth input::placeholder{color:rgba(255,255,255,.55)}
+#auth .btn{width:100%}
+#auth .lnk{color:#f3cf7a;font-weight:600;font-size:14px;min-height:36px}
+#auth .or{display:flex;align-items:center;gap:10px;font-size:13px;opacity:.7}#auth .or::before,#auth .or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.25)}
+#aMsg{min-height:20px;font-size:14px;color:#ffc9b5}
+</style>
+<div id="auth" role="dialog" aria-label="Connexion">
+  <form class="box" id="aForm">
+    <div class="ar">بِسْمِ ٱللَّهِ</div>
+    <h1>Suivi des œuvres</h1>
+    <p style="margin:0;opacity:.85" id="aSub">Connecte-toi pour retrouver ton suivi et ton groupe.</p>
+    <input id="aMail" type="email" autocomplete="email" placeholder="Adresse e-mail" required>
+    <input id="aPass" type="password" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)" minlength="6" required>
+    <button class="btn gold" id="aGo" type="submit">Se connecter</button>
+    <button class="lnk" id="aSwitch" type="button">Pas encore de compte ? Créer un compte</button>
+    <button class="lnk" id="aReset" type="button">Mot de passe oublié</button>
+    <div class="or">ou</div>
+    <button class="btn" id="aGoogle" type="button" style="background:#fff;color:#1d1d1d">Continuer avec Google</button>
+    <div id="aMsg" role="status"></div>
+  </form>
+</div>
+<div class="app">
+<aside class="side" aria-label="Navigation">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4a12 12 0 1 0 8 19A10 10 0 0 1 20 4z" fill="#e0b65a"/><path d="M24 9l1.2 2.8 3 .3-2.3 2 .7 3-2.6-1.6-2.6 1.6.7-3-2.3-2 3-.3z" fill="#e0b65a"/></svg>Suivi des œuvres</div>
+  <nav id="sideNav"></nav>
+  <div class="foot" id="sideWho"></div>
+</aside>
+<div class="main">
+<div id="demo">Mode aperçu avec des membres d'exemple : connecte-toi pour enregistrer et partager ton suivi.</div>
+
+<style>
+.hero{position:relative;overflow:hidden;color:#f1ead6;background:radial-gradient(120% 90% at 85% 0%,#1d6b5a 0%,transparent 55%),linear-gradient(160deg,#0c4438 0%,#0a2a33 55%,#0a1b2a 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M45 6l10 25 25 10-25 10-10 25-10-25-25-10 25-10z'/%3E%3Crect x='25' y='25' width='40' height='40' transform='rotate(45 45 45)'/%3E%3Crect x='25' y='25' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E")}
+.hin{position:relative;padding:calc(24px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 26px max(20px,env(safe-area-inset-left))}@media(min-width:900px){.hin{padding:30px 32px 30px}}
+.brand{font:600 13px Outfit,sans-serif;letter-spacing:.02em;opacity:.75;margin-bottom:6px}@media(min-width:900px){.brand{display:none}}
+.hgrid{display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr);margin-top:18px}@media(min-width:1100px){.hgrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:end}}
+.nk{font-size:13px;opacity:.75}
+.nn{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:2px}.nn b{font:700 clamp(34px,7vw,50px)/1 Outfit,sans-serif;color:#f3cf7a}.nn span{font:600 clamp(20px,4vw,26px) Outfit,sans-serif;opacity:.9}
+.nc{margin-top:6px;font-size:15px;opacity:.9}.nc b{font-weight:700}
+.htop{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.hello{font-size:15px;opacity:.85}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:0 0 4px}
+.dates{font-size:14px;opacity:.8}
+.gear{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;min-height:40px}
+#arc{width:100%;height:110px;display:block;margin-top:6px;overflow:visible}
+.ptimes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}@media(max-width:600px){.ptimes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ptimes div{text-align:center;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);font-size:13px}
+.ptimes div b{display:block;font:600 17px Outfit,sans-serif}
+.ptimes div.cur{background:#f3cf7a;color:#1a1408}
+.ptimes div.past{opacity:.55}
+.mosq{margin-top:12px;font-size:13px;opacity:.8}
+@media(max-width:899px){body:not([data-view=accueil]) #arc,body:not([data-view=accueil]) .ptimes,body:not([data-view=accueil]) .mosq{display:none}body:not([data-view=accueil]) .hin{padding-bottom:20px}body:not([data-view=accueil]) .hgrid{margin-top:12px}}
+.mosq a{color:#f3cf7a}
+</style>
+<header class="hero">
+  <div class="hin" style="max-width:1180px;margin:0 auto">
+    <div class="htop">
+      <div>
+        <div class="brand">Suivi des œuvres</div>
+        <h1 id="hello">Salam</h1>
+        <div class="dates" id="dates"></div>
+      </div>
+      <a class="gear" href="#reglages" aria-label="Réglages"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="whoTop">Réglages</span></a>
+    </div>
+    <div class="hgrid">
+      <div><div class="nk">Prochaine prière</div><div class="nn"><b id="nextName">…</b><span id="nextAt"></span></div><div class="nc">dans <b id="nextIn">--</b></div></div>
+      <svg id="arc" viewBox="0 0 600 110" aria-hidden="true"></svg>
+    </div>
+    <div class="ptimes" id="ptimes"></div>
+    <div class="mosq" id="mosq"></div>
+  </div>
+</header>
+<div id="sync"></div>
+
+<div class="wrap" style="padding-top:20px">
+
+<style>
+#join{max-width:580px;margin:0 auto 20px}
+#join h2{font-size:28px;margin-bottom:6px}
+#join label,.set label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
+.daynav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.daynav button{width:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:20px}
+#dayLbl{font:600 18px Outfit,sans-serif}
+.top{display:grid;gap:16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);margin-bottom:16px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.tas{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:radial-gradient(90% 70% at 50% 10%,#17705c,#0b3a31 70%);color:#f3ecd9;border:0}
+.tas .mut{color:#bcd6cd}
+#istBtn{position:relative;width:min(220px,58vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#3bb08f,#0b4438 70%);box-shadow:0 0 0 10px rgba(255,255,255,.06),0 0 0 22px rgba(255,255,255,.03),0 18px 40px rgba(0,0,0,.35);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .08s;user-select:none;-webkit-tap-highlight-color:transparent}
+#istBtn:active{transform:scale(.95)}
+#istN{font:700 clamp(46px,11vw,64px)/1 Outfit,sans-serif}
+#istBtn .ar{font-size:22px}
+.ripple{position:absolute;inset:0;border-radius:50%;border:2px solid #f3cf7a;animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{from{transform:scale(.9);opacity:.8}to{transform:scale(1.25);opacity:0}}
+.tring{position:relative;width:min(270px,70vw);aspect-ratio:1;display:grid;place-items:center;margin:4px 0}
+.tring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tring #istBtn{width:82%}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.qrow button{background:rgba(255,255,255,.13);color:#fff;padding:8px 14px;border-radius:12px;font-weight:600}
+#istIn{width:110px;text-align:center;background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.ringc{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ring{width:128px;height:128px;flex:none}
+.ring text{font-family:Outfit,sans-serif;fill:var(--ink)}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:4px;flex:1 1 200px}
+.chk li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0;font-size:14.5px}
+.ok{color:var(--em2);font-weight:700}.no{color:var(--mut)}
+.card h3{font-size:19px;margin-bottom:4px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h3 .ar{font-size:19px;font-weight:400;color:var(--gold)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border:0}
+.pr small{display:block;color:var(--mut);font-size:12.5px}
+.pr.now b{color:var(--em2)}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;gap:2px}
+.seg button{padding:6px 9px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--mut);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--em2);color:#fff}
+.seg button.late[aria-pressed=true]{background:var(--gold);color:#1a1408}
+#tahBtn{width:100%;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px;background:var(--card2);text-align:left;margin-top:8px;transition:background .3s}
+#tahBtn[aria-pressed=true]{background:linear-gradient(135deg,#132a4a,#0a1b2a);color:#f2ead6}
+.beads{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.beads button{width:44px;height:44px;border-radius:50%;background:var(--card2);border:2px solid var(--line);font-weight:700;font-size:14px;color:var(--mut);transition:all .2s}
+.beads button.on{background:var(--gold);border-color:var(--gold);color:#1a1408;transform:scale(1.04)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.big{font:700 34px/1 Outfit,sans-serif}
+.tgl{display:flex;gap:10px;align-items:center;font-size:14.5px;margin-top:10px;min-height:32px}
+.tgl input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--em2)}
+.qc{background:linear-gradient(135deg,var(--card),var(--soft))}
+.qc .big{font-size:28px}
+.verse{border-left:4px solid var(--gold);padding:10px 14px;border-radius:12px;background:var(--card2);margin-top:14px}
+.verse p{margin:4px 0 0}
+</style>
+<section data-v="accueil">
+  <div id="join" class="card" hidden>
+    <h2>Rejoindre le groupe</h2>
+    <p class="mut">Ton suivi sera visible par les autres membres, et tu verras le leur. Commence au palier qui te correspond : l'objectif monte tout seul quand tu tiens le rythme.</p>
+    <label for="nick">Ton prénom ou pseudo</label>
+    <input id="nick" maxlength="24" placeholder="ex. Nothier" autocomplete="nickname">
+    <label for="sIst">Istighfar par jour pour commencer</label><select id="sIst"></select>
+    <label for="sTah">Tahajjud : nuits par semaine pour commencer</label><select id="sTah"></select>
+    <label for="sSq">Sadaqa : jours par semaine pour commencer</label><select id="sSq"></select>
+    <label for="sQp">Coran : pages à lire chaque jour</label><select id="sQp"></select>
+    <label for="jCode">Code du groupe</label><input id="jCode" maxlength="40" placeholder="Donné par la personne qui t'a invité" autocomplete="off">
+    <p style="margin-top:18px"><button class="btn pri" id="joinBtn">Rejoindre</button> <span id="joinMsg" class="sm mut"></span></p>
+  </div>
+  <div id="todayMain">
+    <div class="daynav">
+      <button id="prevD" aria-label="Jour précédent">‹</button>
+      <div id="dayLbl"></div>
+      <button id="nextD" aria-label="Jour suivant">›</button>
+    </div>
+    <div class="top">
+      <div class="card tas">
+        <div class="sm mut">Touche le cercle à chaque istighfar</div>
+        <div class="tring"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="122" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle id="istArc" cx="130" cy="130" r="122" fill="none" stroke="#f3cf7a" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 800" style="transition:stroke-dasharray .35s"/></svg>
+        <button id="istBtn" aria-label="Ajouter un istighfar"><span class="ar">أَسْتَغْفِرُ اللّٰه</span><span id="istN">0</span><span class="sm" id="istT"></span></button></div>
+        <div class="sm" id="istLvl"></div>
+        <div class="qrow"><button data-ist="-1">−1</button><button data-ist="33">+33</button><button data-ist="100">+100</button><button data-ist="500">+500</button><input id="istIn" data-live type="number" min="0" inputmode="numeric" aria-label="Saisir le total d'istighfar"></div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="card">
+          <h3>Ta journée <span class="pill" id="streak">Série 0 j</span></h3>
+          <div class="ringc">
+            <svg class="ring" viewBox="0 0 132 132" aria-hidden="true">
+              <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="var(--em2)"/><stop offset="1" stop-color="var(--gold)"/></linearGradient></defs>
+              <circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="12"/>
+              <circle id="ringArc" cx="66" cy="66" r="54" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 340" transform="rotate(-90 66 66)" style="transition:stroke-dasharray .5s"/>
+              <text id="ringTx" x="66" y="72" text-anchor="middle" font-size="30" font-weight="700">0</text>
+              <text x="66" y="92" text-anchor="middle" font-size="12" fill="var(--mut)">sur 100</text>
+            </svg>
+            <ul class="chk" id="chk"></ul>
+          </div>
+        </div>
+        <a class="card qc" href="#coran" style="text-decoration:none;color:inherit;display:block">
+          <h3>Lecture du Coran <span class="ar">القرآن</span></h3>
+          <div class="row" style="justify-content:space-between"><div><div class="big" id="qcPages">—</div><div class="sm mut" id="qcDl"></div></div><span class="btn gold" id="qcBtn">Lire</span></div>
+        </a>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Salât à l'heure <span class="ar">الصلاة في وقتها</span></h3>
+        <div class="xs mut" style="margin-bottom:4px">« À l'heure » compte pour l'objectif, « Rattrapée » pour la moitié.</div>
+        <div id="salList"></div>
+      </div>
+      <div class="card">
+        <h3>Tahajjud <span class="ar">قيام الليل</span></h3>
+        <div class="sm mut" id="tahHint">Note ici la prière de la nuit dernière.</div>
+        <button id="tahBtn" aria-pressed="false">
+          <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M26 6a15 15 0 1 0 8 25A13 13 0 0 1 26 6z" fill="currentColor" opacity=".9"/><circle cx="31" cy="10" r="1.6" fill="currentColor"/><circle cx="35" cy="17" r="1" fill="currentColor"/></svg>
+          <span><b id="tahTx"></b><br><span class="sm" id="tahWk"></span></span>
+        </button>
+        <div class="bar" style="margin-top:12px"><i id="tahBar" style="width:0"></i></div>
+      </div>
+      <div class="card">
+        <h3>Salât 'ala an-Nabi ﷺ <span class="ar">الصلاة على النبي</span></h3>
+        <div class="sm mut">Une perle par salawat, objectif 10.</div>
+        <div class="beads" id="beads"></div>
+        <div class="row"><span class="big" id="swN">0</span><span class="mut">aujourd'hui</span><button class="btn" id="swPlus">+1</button><button class="btn" id="swMinus" aria-label="Retirer une salawat">−1</button></div>
+      </div>
+      <div class="card">
+        <h3>Sadaqa <span class="ar">الصدقة</span></h3>
+        <div class="sm mut">Dès que tu peux : un don, un sourire, une aide. Pas de montant, juste le geste.</div>
+        <div class="row" style="margin:14px 0"><span class="big" id="sqN">0</span><span class="mut">aujourd'hui</span><button class="btn acc" id="sqPlus">J'ai donné</button><button class="btn" id="sqMinus" aria-label="Retirer une sadaqa">−1</button></div>
+        <div class="sm" id="sqWk"></div>
+        <div class="bar" style="margin-top:8px"><i id="sqBar" style="width:0"></i></div>
+      </div>
+    </div>
+    <div class="verse"><div class="xs mut">Rappel du jour</div><p id="dayRem"></p></div>
+  </div>
+</section>
+
+<style>
+.ptab{width:100%;border-collapse:collapse;font-size:15px}
+.ptab th,.ptab td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.ptab th{font-weight:600;color:var(--mut);font-size:13px}
+.ptab td:first-child,.ptab th:first-child{text-align:left}
+.ptab tr.td td{font-weight:700;color:var(--em2)}
+.offs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.offs label{margin:0!important;font-size:13px!important;font-weight:600}
+.note{font-size:13.5px;color:var(--mut);margin-top:10px}
+</style>
+<section data-v="prieres">
+  <div class="vh"><h2>Heures de prière</h2><p>Calculées pour ta ville selon le degré choisi, ajustables sur les horaires de ta mosquée.</p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+    <div class="card">
+      <h3>Horaires de la semaine</h3>
+      <div class="sm mut" id="pwHead"></div>
+      <div class="scroll" style="margin-top:8px"><table class="ptab" id="pweek"></table></div>
+      <p class="note" id="nightInfo"></p>
+    </div>
+    <div class="card set">
+      <h3>Ville, degré et mosquée</h3>
+      <label for="pCity">Ville</label><select id="pCity" data-live></select>
+      <div id="pCoords" class="offs" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px" hidden>
+        <label>Latitude<input id="pLat" data-live type="number" step="0.0001"></label>
+        <label>Longitude<input id="pLng" data-live type="number" step="0.0001"></label>
+      </div>
+      <label for="pMeth">Degré de calcul (Fajr / Isha)</label><select id="pMeth" data-live></select>
+      <div id="pCustom" class="offs" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px" hidden>
+        <label>Fajr (°)<input id="pFa" data-live type="number" step="0.5" min="8" max="21"></label>
+        <label>Isha (°)<input id="pIa" data-live type="number" step="0.5" min="8" max="21"></label>
+      </div>
+      <label for="pAsr">Asr</label><select id="pAsr" data-live><option value="1">Majorité (shafi'i, maliki, hanbali)</option><option value="2">Hanafi</option></select>
+      <label for="pMosq">Ma mosquée</label><input id="pMosq" data-live maxlength="60" placeholder="ex. Mosquée de ma ville">
+      <label for="pUrl">Lien Mawaqit de la mosquée</label><input id="pUrl" data-live inputmode="url" placeholder="https://mawaqit.net/fr/…">
+      <label>Caler sur les horaires de la mosquée (minutes)</label>
+      <div class="offs" id="pOffs"></div>
+      <p class="note">Les horaires sont calculés ici, à partir du degré choisi. Mawaqit ne permet pas d'intégrer ses horaires dans une autre page : ouvre la page de ta mosquée sur Mawaqit et décale chaque prière de quelques minutes pour retomber exactement sur ses horaires. <a href="https://mawaqit.net/fr/" target="_blank" rel="noopener">Chercher ma mosquée sur Mawaqit</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.qhero{display:grid;gap:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+@media(max-width:860px){.qhero{grid-template-columns:minmax(0,1fr)}}
+.qmain{background:linear-gradient(160deg,#10372f,#0a1b2a);color:#efe7d2;border:0}
+.qmain .mut{color:#b7c9c2}
+.qmain h2{font-size:clamp(26px,4vw,36px);margin:6px 0}
+.qst{display:inline-block;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(255,255,255,.14)}
+.qst.ok{background:#3bb08f;color:#fff}.qst.late{background:#f0805a;color:#fff}
+.dl{font:600 22px Outfit,sans-serif;color:#f3cf7a}
+.hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hist span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;background:var(--card2);color:var(--mut)}
+.hist span.r{background:var(--em2);color:#fff}.hist span.m{background:var(--acc);color:#fff;opacity:.85}.hist span.c{outline:2px solid var(--gold)}
+.reader{margin-top:16px}
+.rbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.scroller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scroll-behavior:smooth;padding-bottom:6px}
+.mp{flex:0 0 100%;scroll-snap-align:start;background:light-dark(#fffaf0,#14201d);border:1px solid var(--line);border-radius:22px;padding:20px clamp(14px,4vw,34px);position:relative}
+.mp::before{content:"";position:absolute;inset:8px;border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:16px;pointer-events:none}
+.mpt{font-family:"Amiri Quran",Amiri,serif;font-size:clamp(22px,4.4vw,29px);line-height:2.25;text-align:justify;direction:rtl;color:var(--ink)}
+.mpt .n{color:var(--gold);font-size:.8em;white-space:nowrap}
+.sh{margin:12px 0 6px;text-align:center;padding:8px;border-radius:12px;background:var(--soft);font-family:Amiri,serif;font-size:22px;color:var(--em2)}
+.bs{text-align:center;font-family:"Amiri Quran",Amiri,serif;font-size:24px;margin-bottom:4px}
+.pno{text-align:center;color:var(--mut);font-size:13px;margin-top:8px}
+.ld{padding:30px;text-align:center;color:var(--mut)}
+</style>
+<section data-v="coran">
+  <div class="vh"><h2>Lecture du Coran</h2><p>Tes pages sont données à Sobh. Valide-les avant le Fajr suivant.</p></div>
+  <div class="qhero">
+    <div class="card qmain">
+      <span class="qst" id="qSt">…</span>
+      <h2 id="qTitle">Lecture du jour</h2>
+      <div class="mut" id="qSub"></div>
+      <div style="margin:14px 0 6px" class="mut sm">À valider avant</div>
+      <div class="dl" id="qDl">—</div>
+      <div class="row" style="margin-top:16px"><button class="btn gold" id="qRead">Ouvrir la lecture</button><button class="btn" style="background:rgba(255,255,255,.14);color:#fff" id="qVal">J'ai lu, je valide</button></div>
+    </div>
+    <div class="card">
+      <h3>Ma khatma</h3>
+      <div class="big" id="qPos" style="margin:6px 0">—</div>
+      <div class="bar"><i id="qBar" style="width:0"></i></div>
+      <div class="sm mut" id="qKh" style="margin-top:6px"></div>
+      <div class="sm" style="margin-top:14px;font-weight:600">14 derniers jours</div>
+      <div class="hist" id="qHist"></div>
+      <div class="xs mut" style="margin-top:6px">Vert : lu · Orange : non lu à temps · Contour : en cours</div>
+      <div class="row" style="margin-top:14px"><label for="qJump" class="sm" style="font-weight:600">Lire une autre page</label><input id="qJump" data-live type="number" min="1" max="604" inputmode="numeric" style="width:100px" placeholder="1–604"><button class="btn" id="qJumpBtn">Ouvrir</button></div>
+    </div>
+  </div>
+  <div class="reader" id="reader" hidden>
+    <div class="rbar"><b id="rTitle"></b><div class="row"><button class="btn" id="rPrev" aria-label="Page précédente">‹ Préc.</button><span class="sm mut" id="rIdx"></span><button class="btn" id="rNext" aria-label="Page suivante">Suiv. ›</button></div></div>
+    <div class="scroller" id="scroller" dir="rtl" tabindex="0" aria-label="Pages du Coran"></div>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" id="qVal2">J'ai terminé ma lecture du jour</button></div>
+    <p class="xs mut" style="text-align:center">Texte coranique (Hafs) issu de données ouvertes de Tanzil, réparti selon les pages du mushaf de Médine.</p>
+  </div>
+</section>
+
+<style>
+.gtop{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-bottom:16px}
+.tot{background:linear-gradient(150deg,#0e4d40,#0a1f2e);color:#f1ead6;border:0}
+.tot .big{font-size:48px;color:#f3cf7a}
+.cmp{display:grid;gap:10px}
+.cmp .l{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}
+.you{font-weight:700;font-size:13px;white-space:nowrap}.you.y{color:var(--em2)}.you.n{color:var(--acc)}
+.mem{display:grid;gap:10px}
+.mc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.mc.me{outline:2px solid var(--em2)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 18px Outfit,sans-serif;color:#fff}
+.mc .nm{font-weight:700;font-size:17px}
+.its{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;margin-top:4px;color:var(--mut)}
+.its span{white-space:nowrap}.its b{color:var(--ink);font-weight:600}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.h{background:var(--em2)}.dots i.r{background:var(--gold)}
+.sc{font:700 26px Outfit,sans-serif;text-align:right}
+.enc{grid-column:1/-1}
+.enc summary{cursor:pointer;color:var(--em2);font-weight:600;font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+.enc div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.enc button{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--soft)}
+.lb{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lb li{display:grid;grid-template-columns:24px minmax(0,7em) minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:15px}
+.lb b{font-family:Outfit,sans-serif}
+.inbox{display:grid;gap:8px}
+.inbox div{padding:10px 12px;background:var(--soft);border-radius:14px;font-size:15px}
+</style>
+<section data-v="groupe">
+  <div class="vh"><h2>Le groupe</h2><p>Qui a fait quoi aujourd'hui, et de quoi s'encourager mutuellement.</p></div>
+  <div class="gtop">
+    <div class="card tot"><div class="sm" style="opacity:.85">Istighfar du groupe aujourd'hui</div><div class="big" id="gTot">0</div><div class="sm" style="opacity:.85" id="gWk"></div></div>
+    <div class="card"><h3>Qui a fait quoi aujourd'hui</h3><div class="cmp" id="cmp"></div></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div><h2 style="font-size:24px;margin:6px 0 12px">Membres</h2><div class="mem" id="mem"></div></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card"><h3>Classement de la semaine</h3><div class="sm mut" style="margin-bottom:10px">Moyenne des scores depuis lundi. L'important reste la régularité.</div><ol class="lb" id="lb"></ol></div>
+      <div class="card"><h3>Encouragements reçus</h3><div class="inbox" id="inbox"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ph{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ph h2{font-size:28px}.ph select{width:auto}
+.tiers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tiers span{padding:4px 10px;border-radius:99px;background:var(--card2);font-size:13px;font-weight:600;color:var(--mut)}
+.tiers span.d{background:var(--soft);color:var(--em2)}.tiers span.c{background:var(--em2);color:#fff}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:420px}
+.heat div{aspect-ratio:1;border-radius:8px;font-size:11px;display:grid;place-items:center;color:var(--mut)}
+.heat .hd2{aspect-ratio:auto;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin-bottom:16px}
+.kpis .card{padding:14px}.kpis .big{font-size:28px}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdg div{padding:12px;border-radius:16px;background:var(--card2);font-size:14px;opacity:.45}
+.bdg div.got{opacity:1;background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--gold) 22%,var(--card)))}
+.bdg b{display:block;font-family:Outfit,sans-serif;font-size:16px}
+</style>
+<section data-v="progres">
+  <div class="ph"><h2 id="pTitle">Ta progression</h2><select id="pSel" data-live aria-label="Voir la progression de"></select></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid" id="tiersBox"></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><h3>Les 4 dernières semaines</h3><div class="sm mut" style="margin-bottom:10px">Plus la case est foncée, plus la journée est complète.</div><div class="heat" id="heat"></div></div>
+    <div class="card"><h3>Badges</h3><div class="bdg" id="bdg"></div></div>
+  </div>
+</section>
+
+<style>
+.motiv{background:linear-gradient(150deg,#0e4d40,#0a1f2e);color:#f1ead6;border:0;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.motiv .ar{font-family:"Amiri Quran",Amiri,serif;font-size:clamp(20px,3.6vw,26px);line-height:2;color:#f3cf7a}
+.motiv p{font-size:clamp(17px,2.4vw,20px);margin:0;line-height:1.5}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:16px 0 6px}
+.cats button{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px}
+.cats button[aria-pressed=true]{background:var(--em2);color:#fff;border-color:var(--em2)}
+.rl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.rl .card{padding:16px}
+.rl .ar{font-family:"Amiri Quran",Amiri,serif;font-size:21px;line-height:1.9;display:block;color:var(--gold);margin-bottom:4px}
+.todo{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.todo li{padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.todo li.d{background:none;color:var(--mut);text-decoration:line-through}
+</style>
+<section data-v="rappels">
+  <div class="vh"><h2>Rappels</h2><p>Pour ne pas désespérer, tenir bon et avancer. <a href="#reglages">Recevoir les rappels sur mon iPhone</a></p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+    <div class="card motiv">
+      <div class="xs" style="opacity:.8" id="mCat">Rappel</div>
+      <div><div class="ar" id="mAr"></div><p id="mTx"></p></div>
+      <div class="row" style="justify-content:space-between"><span class="sm" style="opacity:.8" id="mSrc"></span><button class="btn gold" id="mNext">Un autre rappel</button></div>
+    </div>
+    <div class="card"><h3>Reste à faire aujourd'hui</h3><ul class="todo" id="todo"></ul></div>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Thèmes"></div>
+  <div class="rl" id="rl"></div>
+</section>
+
+<style>
+.set .tgl{font-weight:600}
+.inst{background:linear-gradient(135deg,var(--soft),var(--card))}
+.steps{margin:0;padding-left:22px;display:grid;gap:12px;font-size:15px}.steps li::marker{font-weight:700;color:var(--em2)}
+.ios-t{display:grid;gap:8px;margin-top:10px}
+#phOpts{display:grid;gap:2px;margin-top:6px}#phOpts small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.ios-t div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card2);font-size:14px}
+.ios-t div b{font-weight:700}.ios-t div span{grid-column:1;color:var(--mut)}.ios-t button{grid-row:1/3;grid-column:2;padding:6px 12px;border-radius:10px;background:var(--soft);font-size:13px;font-weight:600;min-height:40px}
+</style>
+<section data-v="reglages">
+  <div class="vh"><h2>Réglages</h2><p>Ton profil, ta lecture et tes rappels.</p></div>
+  <div class="grid">
+    <div class="card set">
+      <h3>Profil</h3>
+      <div class="row" style="justify-content:space-between;margin-top:6px"><span class="sm mut" id="acct"></span><button class="btn" id="logout">Se déconnecter</button></div>
+      <label for="rNick">Pseudo</label><input id="rNick" data-live maxlength="24">
+      <label class="tgl"><input type="checkbox" id="hideSq" data-live> Sadaqa discrète : le groupe voit seulement « fait »</label>
+      <h3 style="margin-top:20px">Coran</h3>
+      <label for="rQp">Pages à lire chaque jour</label><select id="rQp" data-live></select>
+      <label for="rQs">Page de départ de ma khatma</label><input id="rQs" data-live type="number" min="1" max="604" inputmode="numeric">
+      <p class="note">Les pages du jour sont données à Sobh (Fajr) et doivent être validées avant le Fajr du lendemain, sinon la journée compte comme non lue et les mêmes pages sont redonnées.</p>
+    </div>
+    <div class="card set">
+      <h3>Rappels et notifications</h3>
+      <label class="tgl"><input type="checkbox" id="nAdhan" data-live> Heure de chaque prière</label>
+      <label class="tgl"><input type="checkbox" id="nQuran" data-live> Coran : pages données à Sobh, rappel à Maghrib et à Isha si pas lu</label>
+      <label class="tgl"><input type="checkbox" id="nTah" data-live> Début du dernier tiers de la nuit (tahajjud)</label>
+      <label class="tgl"><input type="checkbox" id="nGoals" data-live> Objectifs non atteints</label>
+      <label for="remH">Heure du rappel des objectifs</label><select id="remH" data-live></select>
+      <label class="tgl"><input type="checkbox" id="nMotiv" data-live> Un rappel de motivation par jour</label>
+      <label for="motH">Heure du rappel de motivation</label><select id="motH" data-live></select>
+      <div class="card inst" style="margin-top:16px;padding:14px">
+        <b>Notifications sur cet appareil</b>
+        <p class="sm mut" style="margin:6px 0 10px">Elles arrivent même app fermée, et seulement si ce n'est pas encore fait : lecture du Coran non validée à Maghrib et Isha, objectifs ouverts le soir.</p>
+        <div class="row"><button class="btn pri" id="permBtn">Activer les notifications</button><button class="btn" id="testBtn">Tester un rappel</button></div>
+        <p class="xs mut" id="permSt" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+    <div class="card set ios" id="phone">
+      <h3>Rappels dans le calendrier (option)</h3>
+      <p class="sm mut" style="margin:4px 0 6px">Si tu préfères ne pas activer les notifications, l'app peut ajouter tes rappels dans le calendrier du téléphone, à tes heures de prière exactes, jour après jour.</p>
+      <div id="phOpts"></div>
+      <label for="phDur">Pour combien de temps</label>
+      <select id="phDur" data-live><option value="31">1 mois</option><option value="92" selected>3 mois</option><option value="183">6 mois</option><option value="366">1 an</option></select>
+      <div class="row" style="margin-top:14px"><button class="btn pri" id="phGo">Activer les rappels sur mon téléphone</button></div>
+      <p class="xs mut" id="phSt" style="margin:8px 0 0"></p>
+      <ol class="steps" style="margin-top:14px">
+        <li><b>Ouvre le fichier reçu</b> (« Suivi des oeuvres.ics »), puis touche « Ajouter tout ». Sur iPhone, choisis de créer un calendrier « Suivi des œuvres ».</li>
+        <li><b>Mets l'app sur ton écran d'accueil</b> : dans Safari, bouton Partager, puis « Sur l'écran d'accueil ».<div class="row" style="margin-top:8px"><button class="btn" id="cpLink">Copier le lien de l'app</button></div><input id="lnkBox" data-live readonly hidden aria-label="Lien de l'app" style="margin-top:8px"></li>
+        <li><b>Touche un rappel</b> pour ouvrir l'app et valider ce que tu as fait.</li>
+      </ol>
+      <p class="note">Les rappels arrivent à l'heure prévue, que la tâche soit faite ou non : leur texte te demande de vérifier. Si tu changes de ville, de degré ou d'heures, relance l'activation et supprime l'ancien calendrier. Fonctionne aussi sur Android avec Google Agenda.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+<nav class="tabs" id="tabs" aria-label="Navigation"></nav>
+</div>
+
+<style>
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:40;width:min(92vw,440px);background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);display:none;animation:fade .3s}
+@media(min-width:900px){#toast{bottom:24px;left:auto;right:24px;transform:none}}
+#toast button{color:var(--bg);text-decoration:underline;min-height:32px}
+</style>
+<div id="toast" role="status"></div>
+
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+/* ================= constantes ================= */
+const IST=[500,1000,1500,2000,2500,3000,4000,5000],TAH=[1,2,3,4,5,6,7],SQ=[1,2,3,5,7],QP=[1,2,3,4,5,6,8,10,15,20],HITS=5,NP=604;
+const PR=[['f','Fajr','الفجر'],['d','Dhuhr','الظهر'],['a','Asr','العصر'],['m','Maghrib','المغرب'],['i','Isha','العشاء']];
+const PT=[['f','Fajr'],['s','Chourouq'],['d','Dhuhr'],['a','Asr'],['m','Maghrib'],['i','Isha']];
+const METH={uoif:{n:'12° · UOIF (courant en France)',f:12,i:12},fr15:{n:'15° · France / Amérique du Nord',f:15,i:15},mwl:{n:'18° / 17° · Ligue islamique mondiale',f:18,i:17},fr18:{n:'18° / 18°',f:18,i:18},eg:{n:'19,5° / 17,5° · Égypte',f:19.5,i:17.5},uq:{n:'18,5° · Isha 90 min · Umm al-Qura',f:18.5,i:0,im:90},custom:{n:'Personnalisé'}};
+const CITIES=[['Paris',48.8566,2.3522],['Saint-Denis',48.9362,2.3574],['Aubervilliers',48.9146,2.3821],['Montreuil',48.8638,2.4485],['Créteil',48.7904,2.4556],['Nanterre',48.8924,2.2071],['Argenteuil',48.9472,2.2467],['Cergy',49.0364,2.0761],['Évry-Courcouronnes',48.6239,2.4295],['Versailles',48.8049,2.1204],['Mantes-la-Jolie',48.9908,1.7172],['Meaux',48.9601,2.8788],['Lyon',45.764,4.8357],['Marseille',43.2965,5.3698],['Lille',50.6292,3.0573],['Toulouse',43.6047,1.4442],['Strasbourg',48.5734,7.7521],['Bordeaux',44.8378,-.5792],['Nantes',47.2184,-1.5536],['Nice',43.7102,7.262],['Montpellier',43.6108,3.8767],['Rennes',48.1173,-1.6778],['Grenoble',45.1885,5.7245],['Bruxelles',50.8503,4.3517],['Genève',46.2044,6.1432],['Casablanca',33.5731,-7.5898],['Rabat',34.0209,-6.8416],['Alger',36.7538,3.0588],['Oran',35.6971,-.6308],['Tunis',36.8065,10.1815]];
+const OBJ=[
+ {c:'œuvres',t:"Implorez le pardon de votre Seigneur, car Il est grand Pardonneur, pour qu'Il vous envoie du ciel une pluie abondante.",s:'Coran, Nûh 71:10-11',v:[71,10]},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « Par Allah, je demande pardon à Allah et me repens à Lui plus de soixante-dix fois par jour. »",s:'al-Bukhârî 6307'},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « Ô gens, repentez-vous à Allah, car je me repens à Lui cent fois par jour. »",s:'Muslim 2702'},
+ {c:'œuvres',t:"Allah et Ses anges prient sur le Prophète. Ô vous qui croyez, priez sur lui et adressez-lui vos salutations.",s:"Coran, al-Ahzâb 33:56",v:[33,56]},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « Celui qui prie sur moi une fois, Allah prie sur lui dix fois. »",s:'Muslim 408'},
+ {c:'œuvres',t:"La prière demeure, pour les croyants, une prescription à des temps déterminés.",s:"Coran, an-Nisâ' 4:103",v:[4,103]},
+ {c:'œuvres',t:"Interrogé sur l'œuvre la plus aimée d'Allah, le Prophète ﷺ répondit : « La prière accomplie à son heure. »",s:'al-Bukhârî 527, Muslim 85'},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « La meilleure prière après la prière prescrite est la prière de la nuit. »",s:'Muslim 1163'},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « Notre Seigneur descend chaque nuit au ciel le plus proche lorsqu'il reste le dernier tiers de la nuit, et dit : Qui M'invoque, que Je lui réponde ? Qui Me demande pardon, que Je lui pardonne ? »",s:'al-Bukhârî 1145, Muslim 758'},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « La sadaqa ne diminue en rien les biens. »",s:'Muslim 2588'},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « Protégez-vous du Feu, ne serait-ce qu'avec une moitié de datte. »",s:'al-Bukhârî 1417, Muslim 1016'},
+ {c:'œuvres',t:"Ceux qui dépensent leurs biens dans le sentier d'Allah ressemblent à un grain d'où naissent sept épis, à cent grains l'épi.",s:'Coran, al-Baqara 2:261',v:[2,261]},
+ {c:'œuvres',t:"Le Prophète ﷺ a dit : « Lisez le Coran, car il viendra le Jour de la Résurrection intercéder pour ceux qui le lisaient. »",s:'Muslim 804'},
+ {c:'espoir',t:"Dis : Ô Mes serviteurs qui avez commis des excès à votre propre détriment, ne désespérez pas de la miséricorde d'Allah. Allah pardonne tous les péchés.",s:'Coran, az-Zumar 39:53',v:[39,53]},
+ {c:'espoir',t:"Ne désespérez pas de la miséricorde d'Allah : seuls les gens mécréants désespèrent de la miséricorde d'Allah.",s:'Coran, Yûsuf 12:87',v:[12,87]},
+ {c:'espoir',t:"À côté de la difficulté, il y a certes une facilité. Oui, à côté de la difficulté, il y a une facilité.",s:'Coran, ash-Sharh 94:5-6',v:[94,5]},
+ {c:'espoir',t:"Allah n'impose à aucune âme une charge supérieure à sa capacité.",s:'Coran, al-Baqara 2:286',v:[2,286]},
+ {c:'espoir',t:"Ne vous laissez pas abattre, ne vous affligez pas, alors que vous êtes les plus hauts, si vous êtes croyants.",s:"Coran, Âl 'Imrân 3:139",v:[3,139]},
+ {c:'espoir',t:"Ton Seigneur ne t'a ni abandonné, ni détesté.",s:'Coran, ad-Duhâ 93:3',v:[93,3]},
+ {c:'persévérance',t:"Le Prophète ﷺ a dit : « Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible, et en chacun il y a du bien. Attache-toi à ce qui t'est utile, demande l'aide d'Allah et ne faiblis pas. »",s:'Muslim 2664'},
+ {c:'persévérance',t:"Le Prophète ﷺ a dit : « Les œuvres les plus aimées d'Allah sont les plus régulières, même si elles sont peu nombreuses. »",s:'al-Bukhârî 6464, Muslim 783'},
+ {c:'persévérance',t:"Quant à ceux qui luttent pour Notre cause, Nous les guiderons certes sur Nos sentiers.",s:"Coran, al-'Ankabût 29:69",v:[29,69]},
+ {c:'persévérance',t:"Allah ne modifie pas l'état d'un peuple tant que ceux-ci ne modifient pas ce qui est en eux-mêmes.",s:"Coran, ar-Ra'd 13:11",v:[13,11]},
+ {c:'persévérance',t:"Et adore ton Seigneur jusqu'à ce que te vienne la certitude.",s:'Coran, al-Hijr 15:99',v:[15,99]},
+ {c:'travail',t:"Le Prophète ﷺ a dit : « Personne n'a jamais mangé meilleure nourriture que celle qu'il a gagnée par le travail de ses mains. »",s:'al-Bukhârî 2072'},
+ {c:'travail',t:"Puis, quand la prière est achevée, dispersez-vous sur terre, recherchez la grâce d'Allah et invoquez beaucoup Allah afin que vous réussissiez.",s:"Coran, al-Jumu'a 62:10",v:[62,10]},
+ {c:'travail',t:"Et dis : Œuvrez, car Allah va voir votre œuvre, de même que Son Messager et les croyants.",s:'Coran, at-Tawba 9:105',v:[9,105]},
+ {c:'travail',t:"Et qu'en vérité, l'homme n'obtient que le fruit de ses efforts.",s:'Coran, an-Najm 53:39',v:[53,39]},
+ {c:'travail',t:"Le Prophète ﷺ a dit : « Allah a prescrit l'excellence en toute chose. »",s:'Muslim 1955'},
+ {c:'travail',t:"Le Prophète ﷺ a dit : « Allah aime, lorsque l'un de vous accomplit un travail, qu'il le fasse avec perfection. »",s:"al-Bayhaqî, jugé authentique par al-Albânî"},
+ {c:'patience',t:"Ô les croyants ! Cherchez secours dans l'endurance et la prière. Allah est avec ceux qui sont endurants.",s:'Coran, al-Baqara 2:153',v:[2,153]},
+ {c:'patience',t:"Le Prophète ﷺ a dit : « L'affaire du croyant est étonnante : tout ce qui lui arrive est un bien. S'il lui arrive un bonheur, il remercie et c'est un bien pour lui ; s'il lui arrive un malheur, il patiente et c'est un bien pour lui. »",s:'Muslim 2999'},
+ {c:'patience',t:"Les endurants auront leur pleine récompense, sans compter.",s:'Coran, az-Zumar 39:10',v:[39,10]},
+ {c:'confiance',t:"Quiconque craint Allah, Il lui donnera une issue favorable, et lui accordera Ses dons par des moyens sur lesquels il ne comptait pas. Et quiconque place sa confiance en Allah, Il lui suffit.",s:'Coran, at-Talâq 65:2-3',v:[65,3]},
+ {c:'confiance',t:"Le Prophète ﷺ a dit : « Si vous placiez vraiment votre confiance en Allah, Il vous nourrirait comme Il nourrit les oiseaux : ils partent le ventre vide le matin et reviennent rassasiés le soir. »",s:'at-Tirmidhî 2344'},
+ {c:'confiance',t:"Puis, une fois que tu t'es décidé, place ta confiance en Allah. Allah aime ceux qui Lui font confiance.",s:"Coran, Âl 'Imrân 3:159",v:[3,159]},
+ {c:'gratitude',t:"Si vous êtes reconnaissants, très certainement J'augmenterai Mes bienfaits pour vous.",s:'Coran, Ibrâhîm 14:7',v:[14,7]},
+ {c:'gratitude',t:"Souvenez-vous de Moi, Je vous récompenserai. Remerciez-Moi et ne soyez pas ingrats envers Moi.",s:'Coran, al-Baqara 2:152',v:[2,152]},
+ {c:'gratitude',t:"N'est-ce point par l'évocation d'Allah que se tranquillisent les cœurs ?",s:"Coran, ar-Ra'd 13:28",v:[13,28]},
+ {c:'invocation',t:"Et quand Mes serviteurs t'interrogent sur Moi, Je suis tout proche : Je réponds à l'appel de celui qui Me prie quand il Me prie.",s:'Coran, al-Baqara 2:186',v:[2,186]},
+ {c:'invocation',t:"Et votre Seigneur dit : Appelez-Moi, Je vous répondrai.",s:'Coran, Ghâfir 40:60',v:[40,60]}
+];
+const CATS=[['tous','Tous'],['espoir','Ne pas désespérer'],['persévérance','Persévérance'],['travail','Travail'],['patience','Patience'],['confiance','Confiance en Allah'],['gratitude','Gratitude'],['invocation','Invocation'],['œuvres','Nos œuvres']];
+const NUD=["Qu'Allah te facilite","On vise l'objectif ensemble ?","N'oublie pas tes 10 salawat ﷺ","Tes pages de Coran t'attendent","Bon courage pour tahajjud cette nuit","Barak Allahu fik, continue !"];
+const COL=['#13806a','#d4532a','#b4882c','#3a6ea5','#8a4f9e','#2f8f9d','#a3483f','#5b7a2e'];
+const ICONS={accueil:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',prieres:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',coran:'<path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/>',groupe:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/>',progres:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rappels:'<path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/>'};
+const NAV=[['accueil','Accueil'],['prieres','Prières'],['coran','Coran'],['groupe','Groupe'],['progres','Progrès'],['rappels','Rappels']];
+
+/* ================= utilitaires ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/ﷺ/g,'\u2068ﷺ\u2069');
+const fmt=n=>Number(n||0).toLocaleString('fr-FR');
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const today=()=>ds(new Date());
+const wkS=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ds(d)};
+const hm=d=>d&&!isNaN(d)?String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):'--:--';
+const hijri=d=>{try{return new Intl.DateTimeFormat('fr-FR-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}};
+const longD=s=>pd(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const dur=ms=>{const m=Math.max(0,Math.round(ms/6e4)),h=Math.floor(m/60);return h?`${h} h ${String(m%60).padStart(2,'0')}`:`${m} min`};
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ================= calcul des heures de prière ================= */
+const D2R=Math.PI/180,R2D=180/Math.PI,dsin=d=>Math.sin(d*D2R),dcos=d=>Math.cos(d*D2R),dtan=d=>Math.tan(d*D2R);
+const fixA=a=>{a-=360*Math.floor(a/360);return a<0?a+360:a},fixH=a=>{a-=24*Math.floor(a/24);return a<0?a+24:a};
+function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+.98560028*D),q=fixA(280.459+.98564736*D),L=fixA(q+1.915*dsin(g)+.02*dsin(2*g)),e=23.439-.00000036*D,RA=R2D*Math.atan2(dcos(e)*dsin(L),dcos(L))/15;return{decl:R2D*Math.asin(dsin(e)*dsin(L)),eqt:q/15-fixH(RA)}}
+const pCache={};
+function times(dstr,P){
+  const key=dstr+JSON.stringify(P);if(pCache[key])return pCache[key];
+  const[y,mo,da]=dstr.split('-').map(Number),lat=+P.lat,lng=+P.lng,tz=-new Date(y,mo-1,da,12).getTimezoneOffset()/60;
+  const M=METH[P.method]||METH.uoif,fa=P.method==='custom'?+P.fa||12:M.f,ia=P.method==='custom'?+P.ia||12:M.i,im=P.method==='custom'?0:(M.im||0);
+  const jd=julian(y,mo,da)-lng/(15*24);
+  const mid=t=>fixH(12-sunPos(jd+t).eqt);
+  const ang=(a,t,ccw)=>{const dc=sunPos(jd+t).decl,x=(-dsin(a)-dsin(dc)*dsin(lat))/(dcos(dc)*dcos(lat));if(Math.abs(x)>1)return NaN;const T=R2D*Math.acos(x)/15;return mid(t)+(ccw?-T:T)};
+  const asr=(f,t)=>{const dc=sunPos(jd+t).decl;return ang(-R2D*Math.atan(1/(f+dtan(Math.abs(lat-dc)))),t)};
+  let T={f:5,s:6,d:12,a:13,m:18,i:18};
+  for(let k=0;k<2;k++){const t=x=>(isNaN(x)?12:x)/24;T={f:ang(fa,t(T.f),1),s:ang(.833,t(T.s),1),d:mid(t(T.d)),a:asr(+P.asr===2?2:1,t(T.a)),m:ang(.833,t(T.m)),i:im?NaN:ang(ia,t(T.i))}}
+  const adj=tz-lng/15;for(const k in T)T[k]+=adj;
+  if(im)T.i=T.m+im/60;
+  const night=fixH(T.s-T.m),pf=fa/60*night;
+  if(isNaN(T.f)||fixH(T.s-T.f)>pf)T.f=T.s-pf;
+  if(!im){const pi=ia/60*night;if(isNaN(T.i)||fixH(T.i-T.m)>pi)T.i=T.m+pi}
+  const o=P.off||{},out={};
+  for(const k of['f','s','d','a','m','i'])out[k]=new Date(y,mo-1,da,0,Math.round(T[k]*60)+(parseInt(o[k],10)||0));
+  return pCache[key]=out;
+}
+
+/* ================= état ================= */
+let db=null,auth=null,me=null,demo=false,dk=null,dkNotif='unavailable',dkTray='unavailable',quran=null,qLoading=null,messaging=null,swReg=null;
+const S={members:{},logs:{},nud:{},names:{},day:today(),sel:null,ready:false,sent:{},cat:'tous',mIdx:null,reader:null};
+const DEFP={city:'Paris',lat:48.8566,lng:2.3522,method:'uoif',fa:12,ia:12,asr:1,off:{f:0,s:0,d:0,a:0,m:0,i:0},mosq:'',url:'',n:{adhan:true,quran:true,tah:false,goals:true,motiv:true},remH:21,motH:9};
+let P=JSON.parse(JSON.stringify(DEFP));
+const subs={},pend={},busy={};
+const emptyL=()=>({ist:0,sal:{f:0,d:0,a:0,m:0,i:0},tah:false,sw:0,sq:0,qr:null});
+const getL=(u,d)=>{const l=S.logs[u]&&S.logs[u][d];const e=emptyL();if(!l)return e;return{...e,...l,sal:{...e.sal,...(l.sal||{})}}};
+const nameOf=u=>(S.members[u]&&S.members[u].nick)||S.names[u]||'Membre';
+const colOf=u=>{let h=0;for(const c of String(u))h=(h*31+c.charCodeAt(0))|0;return COL[Math.abs(h)%COL.length]};
+const tday=d=>times(d,P);
+
+/* ================= Coran : jour, position ================= */
+function qday(){const t=today();return new Date()<tday(t).f?addD(t,-1):t}
+function qDeadline(qd){return tday(addD(qd,1)).f}
+function qInfo(u){
+  const m=S.members[u]||{},n=QP.includes(m.qPages)?m.qPages:(m.qPages|0)||2,start=Math.min(NP,Math.max(1,m.qStart|0||1));
+  let tot=0;const lg=S.logs[u]||{};for(const d in lg){const q=lg[d]&&lg[d].qr;if(q&&q.n)tot+=q.n|0}
+  const abs=start-1+tot;return{n,start,tot,pos:abs%NP+1,kh:Math.floor(tot/NP)};
+}
+const pgRange=(p,n)=>{const e=(p-1+n-1)%NP+1;return n===1?`page ${p}`:`pages ${p} à ${e}`};
+
+/* ================= calculs suivi ================= */
+function lv(u){
+  const m=S.members[u]||{},st=m.start||{},j=m.joined||today(),t=today();
+  let li=Math.min(st.ist|0,IST.length-1),hits=0;const tg={};
+  for(let d=j;d<t;d=addD(d,1)){tg[d]=IST[li];if(getL(u,d).ist>=IST[li]){hits++;if(hits>=HITS&&li<IST.length-1){li++;hits=0}}}
+  tg[t]=IST[li];
+  const hitsNow=hits+(getL(u,t).ist>=IST[li]?1:0);
+  let lt=Math.min(st.tah|0,TAH.length-1),ls=Math.min(st.sq|0,SQ.length-1);const cw=wkS(t);
+  for(let w=wkS(j);w<cw;w=addD(w,7)){let n=0,q=0;for(let i=0;i<7;i++){const L=getL(u,addD(w,i));if(L.tah)n++;if(L.sq>0)q++}if(n>=TAH[lt]&&lt<TAH.length-1)lt++;if(q>=SQ[ls]&&ls<SQ.length-1)ls++}
+  let tn=0,qn=0;for(let i=0;i<7;i++){const d=addD(cw,i);if(d>t)break;const L=getL(u,d);if(L.tah)tn++;if(L.sq>0)qn++}
+  const base=IST[Math.min(st.ist|0,IST.length-1)];
+  return{li,istT:IST[li],hits:Math.min(hitsNow,HITS),lt,tahT:TAH[lt],tn,ls,sqT:SQ[ls],qn,tg:d=>tg[d]||(d<j?base:IST[li]),j};
+}
+const salPts=L=>PR.reduce((p,[k])=>p+(L.sal[k]==2?1:L.sal[k]==1?.5:0),0);
+const score=(L,T)=>Math.round(Math.min(1,L.ist/T)*25+salPts(L)/5*30+Math.min(1,L.sw/10)*15+(L.tah?10:0)+(L.sq>0?10:0)+(L.qr?10:0));
+const full=(L,T)=>L.ist>=T&&PR.every(([k])=>L.sal[k]==2)&&L.sw>=10&&!!L.qr;
+function streaks(u,V){
+  const t=today();let d=full(getL(u,t),V.tg(t))?t:addD(t,-1),cur=0;
+  while(d>=V.j&&full(getL(u,d),V.tg(d))){cur++;d=addD(d,-1)}
+  let best=0,run=0;for(let x=V.j;x<=t;x=addD(x,1)){if(full(getL(u,x),V.tg(x))){run++;best=Math.max(best,run)}else run=0}
+  return{cur,best};
+}
+function unmet(u){
+  const V=lv(u),L=getL(u,today()),Q=getL(u,qday()),qi=qInfo(u),out=[];
+  out.push([L.ist>=V.istT,`Istighfar : ${fmt(L.ist)} / ${fmt(V.istT)}`]);
+  const late=PR.filter(([k])=>L.sal[k]!=2).map(([,n])=>n);
+  out.push([!late.length,late.length?`Prières pas encore notées à l'heure : ${late.join(', ')}`:"Les 5 prières à l'heure"]);
+  out.push([!!Q.qr,Q.qr?'Lecture du Coran validée':`Coran : ${pgRange(qi.pos,qi.n)} à lire`]);
+  out.push([L.sw>=10,`Salawat sur le Prophète ﷺ : ${L.sw} / 10`]);
+  out.push([V.tn>=V.tahT,`Tahajjud cette semaine : ${V.tn} / ${V.tahT} nuits`]);
+  out.push([V.qn>=V.sqT,`Sadaqa cette semaine : ${V.qn} / ${V.sqT} jours`]);
+  return out;
+}
+
+/* ================= enregistrement ================= */
+let syncT;
+function sync(msg,err){const e=$('sync');e.textContent=msg;e.className=err?'err':'on';clearTimeout(syncT);syncT=setTimeout(()=>e.className='',err?5000:1600)}
+function save(d){if(demo||!db)return;clearTimeout(pend[d]);pend[d]=setTimeout(()=>flush(d),650)}
+async function flush(d){
+  if(busy[d]){pend[d]=setTimeout(()=>flush(d),400);return}
+  delete pend[d];busy[d]=1;const L=getL(me,d);
+  try{await db.doc(`logs/${me}/d/${d}`).set({ist:L.ist,istT:lv(me).tg(d),sal:L.sal,tah:!!L.tah,sw:L.sw,sq:L.sq,qr:L.qr||null,t:Date.now()});sync('Enregistré')}
+  catch(e){sync("L'enregistrement a échoué : vérifie ta connexion",1)}
+  busy[d]=0;
+}
+function mutD(d,fn){
+  if(!me||!S.members[me])return;
+  const L=getL(me,d);fn(L);
+  L.ist=Math.max(0,L.ist|0);L.sw=Math.max(0,L.sw|0);L.sq=Math.max(0,L.sq|0);
+  (S.logs[me]||(S.logs[me]={}))[d]=L;save(d);render();
+}
+const mut=fn=>mutD(S.day,fn);
+let memT,memP={};
+function setMember(p){
+  if(!S.members[me])return;Object.assign(S.members[me],p);Object.assign(memP,p);render();
+  if(demo||!db)return;clearTimeout(memT);
+  memT=setTimeout(async()=>{const q=memP;memP={};try{await db.doc(`members/${me}`).update(q);sync('Enregistré')}catch(e){sync('Réglage non enregistré',1)}},600);
+}
+let prefT;
+function setPrefs(p){
+  Object.assign(P,p);try{P.tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}lsSet('prefs',P);renderAll();
+  if(demo||!db||!me)return;clearTimeout(prefT);
+  prefT=setTimeout(async()=>{try{await db.doc(`data/users/${me}/prefs`).set(JSON.parse(JSON.stringify(P)));sync('Réglages enregistrés')}catch(e){sync('Réglages gardés sur cet appareil seulement',1)}},700);
+}
+
+/* ================= rendu : en-tête et prières ================= */
+function nextPrayer(){
+  const now=new Date(),t=today(),T=tday(t);
+  for(const[k,n]of PT){if(k==='s')continue;if(T[k]>now)return{k,n,at:T[k]}}
+  return{k:'f',n:'Fajr',at:tday(addD(t,1)).f};
+}
+function curPrayer(){
+  const now=new Date(),T=tday(today());let c=null;
+  for(const[k,n]of PR){if(T[k]<=now)c={k,n}}
+  if(c&&c.k==='f'&&T.s<=now)c=null;
+  return c;
+}
+function renderHero(){
+  const now=new Date(),t=today(),T=tday(t),nx=nextPrayer();
+  $('dates').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(hijri(now)?' · '+hijri(now):'');
+  const joined=S.members[me];
+  $('hello').textContent=joined?'Salam, '+nameOf(me):'Assalamu alaykum';
+  $('nextIn').textContent=dur(nx.at-now);$('nextName').textContent=nx.n;$('nextAt').textContent=hm(nx.at);
+  const cur=curPrayer();
+  $('ptimes').innerHTML=PT.map(([k,n])=>`<div class="${cur&&cur.k===k?'cur':T[k]<now&&!(nx.k===k)?'past':''}"><span>${n}</span><b>${hm(T[k])}</b></div>`).join('');
+  const nm=P.mosq?esc(P.mosq):esc(P.city||'Position personnalisée');
+  const url=/^https:\/\/(www\.)?mawaqit\.net\//.test(P.url||'')?P.url:'';
+  $('mosq').innerHTML=`${nm} · ${esc((METH[P.method]||METH.uoif).n.split(' · ')[0])}${url?` · <a href="${esc(url)}" target="_blank" rel="noopener">Horaires Mawaqit</a>`:''}`;
+  drawArc(T,now);
+}
+function drawArc(T,now){
+  const svg=$('arc'),W=Math.max(300,svg.clientWidth||600),H=110;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);const t0=T.f.getTime()-36e5,t1=T.i.getTime()+36e5,X=d=>20+(W-40)*Math.min(1,Math.max(0,(d-t0)/(t1-t0)));
+  const sx=X(T.s),ex=X(T.m),Y=x=>{const p=(x-sx)/(ex-sx);return p<0||p>1?H-18:H-18-80*Math.sin(Math.PI*p)};
+  let path=`M${sx} ${H-18}`;for(let i=1;i<=40;i++){const x=sx+(ex-sx)*i/40;path+=` L${x.toFixed(1)} ${Y(x).toFixed(1)}`}
+  const nx=X(now),ny=Y(nx),day=now>=T.s&&now<=T.m;
+  svg.innerHTML=`<line x1="20" x2="${W-20}" y1="${H-18}" y2="${H-18}" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 5"/>
+  <path d="${path}" fill="none" stroke="rgba(243,207,122,.55)" stroke-width="2"/>
+  ${PT.map(([k])=>{const x=X(T[k]);return`<circle cx="${x}" cy="${Y(x)}" r="4" fill="#f1ead6" opacity=".8"/>`}).join('')}
+  <circle cx="${nx}" cy="${ny}" r="${day?11:8}" fill="${day?'#f3cf7a':'#cfd8e6'}"><animate attributeName="r" values="${day?'10;12;10':'7;8;7'}" dur="3s" repeatCount="indefinite"/></circle>
+  ${day?'':`<circle cx="${nx+4}" cy="${ny-3}" r="7" fill="#0b2a33"/>`}`;
+}
+function renderPrayers(){
+  $('pwHead').textContent=`${P.mosq||P.city||'Position personnalisée'} · ${(METH[P.method]||METH.uoif).n} · Asr ${+P.asr===2?'hanafi':'majorité'}`;
+  const t=today();let rows='<thead><tr><th>Jour</th>'+PT.map(([,n])=>`<th>${n}</th>`).join('')+'</tr></thead><tbody>';
+  for(let i=0;i<7;i++){const d=addD(t,i),T=tday(d);rows+=`<tr class="${i?'':'td'}"><td>${esc(pd(d).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}))}</td>${PT.map(([k])=>`<td>${hm(T[k])}</td>`).join('')}</tr>`}
+  $('pweek').innerHTML=rows+'</tbody>';
+  const T=tday(t),F=tday(addD(t,1)).f,night=F-T.m;
+  $('nightInfo').textContent=`Cette nuit : milieu de la nuit à ${hm(new Date(T.m.getTime()+night/2))}, dernier tiers à partir de ${hm(new Date(T.m.getTime()+night*2/3))}, Fajr à ${hm(F)}.`;
+  const ae=document.activeElement;
+  const sv=(id,v)=>{if(ae!==$(id))$(id).value=v};
+  if(!$('pCity').options.length)$('pCity').innerHTML=CITIES.map(c=>`<option>${esc(c[0])}</option>`).join('')+'<option value="__">Coordonnées personnalisées</option>';
+  if(!$('pMeth').options.length)$('pMeth').innerHTML=Object.entries(METH).map(([k,m])=>`<option value="${k}">${esc(m.n)}</option>`).join('');
+  if(!$('pOffs').children.length)$('pOffs').innerHTML=PT.map(([k,n])=>`<label>${n}<input id="off_${k}" data-live type="number" min="-60" max="60" step="1" inputmode="numeric"></label>`).join('');
+  const isCity=CITIES.some(c=>c[0]===P.city);
+  sv('pCity',isCity?P.city:'__');$('pCoords').hidden=isCity;sv('pLat',P.lat);sv('pLng',P.lng);
+  sv('pMeth',P.method);$('pCustom').hidden=P.method!=='custom';sv('pFa',P.fa);sv('pIa',P.ia);sv('pAsr',String(+P.asr===2?2:1));
+  sv('pMosq',P.mosq||'');sv('pUrl',P.url||'');
+  for(const[k]of PT)sv('off_'+k,(P.off&&P.off[k])|0);
+}
+
+/* ================= rendu : accueil ================= */
+function renderToday(){
+  const V=lv(me),d=S.day,L=getL(me,d),T=V.tg(d),t=today();
+  $('dayLbl').textContent=d===t?"Aujourd'hui":longD(d);
+  $('prevD').disabled=d<=addD(t,-6)||d<=V.j;$('nextD').disabled=d>=t;
+  $('istN').textContent=fmt(L.ist);$('istT').textContent='objectif '+fmt(T);
+  $('istArc').setAttribute('stroke-dasharray',`${Math.min(1,L.ist/T)*766.5} 800`);
+  if(document.activeElement!==$('istIn'))$('istIn').value=L.ist;
+  $('istLvl').textContent=V.li<IST.length-1?`Palier ${V.li+1}/${IST.length} · ${V.hits}/${HITS} jours réussis avant ${fmt(IST[V.li+1])}`:"Palier final : 5 000 par jour, qu'Allah accepte";
+  const sc=score({...L,qr:getL(me,d===t?qday():d).qr},T);
+  $('ringArc').setAttribute('stroke-dasharray',`${sc/100*339.3} 340`);$('ringTx').textContent=sc;
+  $('streak').textContent=`Série ${streaks(me,V).cur} j`;
+  $('chk').innerHTML=unmet(me).map(([ok,tx])=>`<li><span>${esc(tx)}</span><span class="${ok?'ok':'no'}">${ok?'✓':'…'}</span></li>`).join('');
+  const cur=d===t?curPrayer():null,TT=tday(d);
+  $('salList').innerHTML=PR.map(([k,n])=>`<div class="pr ${cur&&cur.k===k?'now':''}"><div><b>${n}</b><small>${hm(TT[k])}${cur&&cur.k===k?' · en cours':''}</small></div><div class="seg" role="group" aria-label="${n}">${[[2,"À l'heure",''],[1,'Rattrapée','late'],[0,'—','']].map(([v,l,c])=>`<button class="${c}" data-sal="${k}" data-v="${v}" aria-pressed="${L.sal[k]==v}">${l}</button>`).join('')}</div></div>`).join('');
+  $('tahBtn').setAttribute('aria-pressed',!!L.tah);$('tahTx').textContent=L.tah?'Prière de la nuit accomplie':'Pas encore notée pour cette nuit';
+  $('tahWk').textContent=`${V.tn} / ${V.tahT} nuits cette semaine · palier ${V.lt+1}/${TAH.length}`;$('tahBar').style.width=Math.min(100,V.tn/V.tahT*100)+'%';
+  $('beads').innerHTML=Array.from({length:10},(_,i)=>`<button data-bead="${i+1}" class="${L.sw>i?'on':''}" aria-label="Salawat ${i+1}">${i+1}</button>`).join('');
+  $('swN').textContent=L.sw;$('sqN').textContent=L.sq;
+  $('sqWk').textContent=`${V.qn} / ${V.sqT} jours de sadaqa cette semaine · palier ${V.ls+1}/${SQ.length}`;$('sqBar').style.width=Math.min(100,V.qn/V.sqT*100)+'%';
+  const qd=qday(),Q=getL(me,qd),qi=qInfo(me);
+  $('qcPages').textContent=Q.qr?'Lu ✓':pgRange(qi.pos,qi.n).replace(/^./,c=>c.toUpperCase());
+  $('qcDl').textContent=Q.qr?`${pgRange(Q.qr.p,Q.qr.n)} validées`:`à valider avant Fajr, ${hm(qDeadline(qd))}`;
+  $('qcBtn').textContent=Q.qr?'Relire':'Lire';
+  const r=OBJ[Math.floor(pd(t).getTime()/864e5)%OBJ.length];$('dayRem').innerHTML=`${esc(r.t)}<br><span class="xs mut">${esc(r.s)}</span>`;
+}
+
+/* ================= rendu : Coran ================= */
+function renderQuran(){
+  if(!S.members[me]){$('qTitle').textContent='Rejoins le groupe pour recevoir ta lecture';return}
+  const qd=qday(),Q=getL(me,qd),qi=qInfo(me),now=new Date(),dl=qDeadline(qd);
+  const p=Q.qr?Q.qr.p:qi.pos,n=Q.qr?Q.qr.n:qi.n;
+  $('qSt').textContent=Q.qr?'Lu et validé':'À lire';$('qSt').className='qst '+(Q.qr?'ok':'');
+  $('qTitle').textContent=pgRange(p,n).replace(/^./,c=>c.toUpperCase());
+  $('qSub').textContent=quran?surahsOf(p,n):`Lecture donnée à Sobh, ${hm(tday(qd).f)}`;
+  $('qDl').textContent=Q.qr?`Validé à ${hm(new Date(Q.qr.ts))}`:`Fajr ${qd===today()?'demain':"aujourd'hui"} · ${hm(dl)} (dans ${dur(dl-now)})`;
+  $('qVal').textContent=Q.qr?'Annuler la validation':"J'ai lu, je valide";$('qVal2').hidden=!!Q.qr||!(S.reader&&S.reader.mode==='day');
+  $('qPos').textContent=`Page ${qi.pos} / ${NP}`;$('qBar').style.width=(qi.pos-1)/NP*100+'%';
+  $('qKh').textContent=`${fmt(qi.tot)} pages lues avec l'app${qi.kh?` · ${qi.kh} khatma${qi.kh>1?'s':''} terminée${qi.kh>1?'s':''}`:''} · ${qi.n} page${qi.n>1?'s':''} par jour`;
+  const j=(S.members[me]||{}).joined||today();let h='';
+  for(let i=13;i>=0;i--){const d=addD(qd,-i);if(d<j){h+='<span></span>';continue}const L=getL(me,d);h+=`<span class="${L.qr?'r':d===qd?'c':'m'}" title="${esc(longD(d))}">${pd(d).getDate()}</span>`}
+  $('qHist').innerHTML=h;
+}
+function surahsOf(p,n){
+  const set=[];for(let i=0;i<n;i++){const pg=quran.pages[(p-1+i)%NP];for(const a of pg){const nm=quran.surahs[a[0]-1][1];if(!set.includes(nm))set.push(nm)}}
+  return 'Sourate '+set.join(', ');
+}
+function loadQuran(){
+  if(quran)return Promise.resolve(quran);if(qLoading)return qLoading;
+  return qLoading=(async()=>{
+    const r=await fetch('quran.json');if(!r.ok)throw new Error('http');
+    const rd=r.body&&r.body.getReader?r.body.getReader():null;
+    if(!rd){quran=await r.json();return quran}
+    const parts=[];let got=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const el=document.querySelector('.ld');if(el)el.textContent=`Chargement du Coran… ${Math.round(got/1024)} Ko`}
+    const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+    quran=JSON.parse(new TextDecoder().decode(buf));return quran;
+  })().catch(e=>{qLoading=null;throw e});
+}
+function pageHTML(p){
+  const pg=quran.pages[p-1];let h='',txt='';
+  const flushT=()=>{if(txt){h+=`<div class="mpt">${txt}</div>`;txt=''}};
+  for(const[s,a,t]of pg){
+    if(a===1){flushT();h+=`<div class="sh">سُورَةُ ${esc(quran.surahs[s-1][0])}</div>`;if(s!==1&&s!==9)h+=`<div class="bs">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`}
+    txt+=`${esc(t)} <span class="n">﴿${arN(a)}﴾</span> `;
+  }
+  flushT();return h+`<div class="pno">${arN(p)} · page ${p}</div>`;
+}
+async function openReader(mode,start,n){
+  S.reader={mode,start,n,idx:0};$('reader').hidden=false;
+  $('scroller').innerHTML='<div class="mp"><div class="ld">Chargement du Coran…</div></div>';
+  $('reader').scrollIntoView({behavior:'smooth',block:'start'});
+  try{await loadQuran()}catch(e){$('scroller').innerHTML='<div class="mp"><div class="ld">Impossible de charger le texte du Coran. Vérifie ta connexion puis réessaie.</div></div>';return}
+  const ps=Array.from({length:n},(_,i)=>(start-1+i)%NP+1);
+  $('scroller').innerHTML=ps.map(p=>`<article class="mp" aria-label="Page ${p}">${pageHTML(p)}</article>`).join('');
+  $('rTitle').textContent=mode==='day'?'Lecture du jour':'Lecture libre';
+  $('scroller').scrollLeft=0;readerIdx();renderQuran();
+}
+function readerIdx(){
+  const sc=$('scroller'),n=sc.children.length;if(!S.reader)return;
+  const i=Math.min(n-1,Math.round(Math.abs(sc.scrollLeft)/Math.max(1,sc.clientWidth+14)));S.reader.idx=i;
+  const p=(S.reader.start-1+i)%NP+1;$('rIdx').textContent=`Page ${p} · ${i+1}/${n}`;
+  $('rPrev').disabled=i<=0;$('rNext').disabled=i>=n-1;
+}
+function goPage(i){const k=$('scroller').children[i];if(k)k.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
+function validateQuran(){
+  const qd=qday(),Q=getL(me,qd),qi=qInfo(me);
+  if(Q.qr){mutD(qd,L=>L.qr=null);return}
+  mutD(qd,L=>L.qr={p:qi.pos,n:qi.n,ts:Date.now()});
+  toast('Qu\'Allah accepte ta lecture. Prochaine lecture donnée au Fajr.');
+}
+
+/* ================= rendu : groupe et progrès ================= */
+function renderGroup(){
+  const ids=Object.keys(S.members),t=today(),ws=wkS(t),qd=qday();
+  if(!ids.length){$('mem').innerHTML='<div class="card mut">Personne n\'a encore rejoint. Rejoins depuis l\'accueil, puis partage la page.</div>';$('cmp').innerHTML='';$('lb').innerHTML='';$('gTot').textContent='0';$('gWk').textContent='';$('inbox').innerHTML='';return}
+  const data=ids.map(u=>{const V=lv(u),L=getL(u,t),Q=getL(u,qd);let wsum=0,wn=0,wist=0;for(let d=ws;d<=t;d=addD(d,1)){const x=getL(u,d);wsum+=score(x,V.tg(d));wn++;wist+=x.ist}return{u,V,L,Q,sc:score({...L,qr:Q.qr},V.istT),wk:Math.round(wsum/wn),wist,st:streaks(u,V).cur,qi:qInfo(u)}});
+  $('gTot').textContent=fmt(data.reduce((a,x)=>a+x.L.ist,0));
+  $('gWk').textContent=`${fmt(data.reduce((a,x)=>a+x.wist,0))} depuis lundi · ${ids.length} membre${ids.length>1?'s':''}`;
+  const mine=data.find(x=>x.u===me);
+  const items=[['Objectif istighfar',x=>x.L.ist>=x.V.istT],["5 prières à l'heure",x=>PR.every(([k])=>x.L.sal[k]==2)],['Coran du jour',x=>!!x.Q.qr],['Tahajjud cette nuit',x=>x.L.tah],['10 salawat ﷺ',x=>x.L.sw>=10],['Sadaqa',x=>x.L.sq>0]];
+  $('cmp').innerHTML=items.map(([l,f])=>{const n=data.filter(f).length,y=mine?f(mine):null;return`<div><div class="l"><span>${l} · <b>${n}/${data.length}</b></span>${y===null?'':`<span class="you ${y?'y':'n'}">${y?'Toi : fait':'Toi : pas encore'}</span>`}</div><div class="bar"><i style="width:${n/data.length*100}%"></i></div></div>`}).join('');
+  data.sort((a,b)=>(b.u===me)-(a.u===me)||b.sc-a.sc);
+  $('mem').innerHTML=data.map(x=>{const L=x.L,nm=nameOf(x.u),hide=S.members[x.u].hideSq,sent=S.sent[x.u+t];
+    const dots=PR.map(([k])=>`<i class="${L.sal[k]==2?'h':L.sal[k]==1?'r':''}"></i>`).join('');
+    return`<div class="card mc ${x.u===me?'me':''}"><div class="av" style="background:${colOf(x.u)}">${esc(nm.slice(0,1).toUpperCase())}</div>
+    <div><div class="nm">${esc(nm)}${x.u===me?' <span class="pill">toi</span>':''}${x.st?` <span class="pill">série ${x.st} j</span>`:''}</div>
+    <div class="its"><span>Istighfar <b>${fmt(L.ist)}/${fmt(x.V.istT)}</b></span><span>Salât <span class="dots">${dots}</span></span><span>Coran <b>${x.Q.qr?'✓':'—'}</b> p. ${x.qi.pos}</span><span>Tahajjud <b>${L.tah?'✓':'—'}</b></span><span>Salawat <b>${L.sw}/10</b></span><span>Sadaqa <b>${L.sq?(hide?'✓':L.sq):'—'}</b></span></div></div>
+    <div class="sc">${x.sc}<div class="xs mut" style="font-weight:400">/100</div></div>
+    ${x.u!==me&&S.members[me]?`<details class="enc"><summary>${sent?'Encouragement envoyé':'Encourager '+esc(nm)}</summary><div>${NUD.map((m,i)=>`<button data-nud="${esc(x.u)}" data-i="${i}">${esc(m)}</button>`).join('')}</div></details>`:''}</div>`}).join('');
+  const lb=[...data].sort((a,b)=>b.wk-a.wk);
+  $('lb').innerHTML=lb.map((x,i)=>`<li><b>${i+1}</b><span>${esc(nameOf(x.u))}</span><div class="bar"><i style="width:${x.wk}%;background:${colOf(x.u)}"></i></div><b>${x.wk}</b></li>`).join('');
+  const cut=Date.now()-3*864e5,inb=[];
+  for(const from in S.nud)for(const n of S.nud[from]||[])if(n.to===me&&n.ts>cut)inb.push({from,...n});
+  inb.sort((a,b)=>b.ts-a.ts);
+  $('inbox').innerHTML=inb.length?inb.slice(0,12).map(n=>`<div><b>${esc(nameOf(n.from))}</b> : ${esc(NUD[n.m|0]||'')}<br><span class="xs mut">${esc(new Date(n.ts).toLocaleString('fr-FR',{weekday:'short',hour:'2-digit',minute:'2-digit'}))}</span></div>`).join(''):'<p class="mut sm">Rien pour l\'instant. Encourage quelqu\'un, ça fait toujours plaisir.</p>';
+}
+function renderProg(){
+  const ids=Object.keys(S.members);
+  if(!ids.length){$('kpis').innerHTML='';$('tiersBox').innerHTML='<div class="card mut">Rejoins le groupe pour voir ta progression.</div>';$('heat').innerHTML='';$('bdg').innerHTML='';$('pSel').innerHTML='';return}
+  const u=S.sel&&S.members[S.sel]?S.sel:(S.members[me]?me:ids[0]);
+  $('pSel').innerHTML=ids.map(i=>`<option value="${esc(i)}" ${i===u?'selected':''}>${esc(nameOf(i))}${i===me?' (toi)':''}</option>`).join('');
+  $('pTitle').textContent=u===me?'Ta progression':'Progression de '+nameOf(u);
+  const V=lv(u),t=today(),st=streaks(u,V),qi=qInfo(u);
+  const tot={ist:0,sw:0,sq:0,tah:0,qd:0};let max5=false,tahWk7=false,qrun=0,qbest=0;
+  for(let d=V.j;d<=t;d=addD(d,1)){const L=getL(u,d);tot.ist+=L.ist;tot.sw+=L.sw;tot.sq+=L.sq;tot.tah+=L.tah?1:0;if(L.ist>=5000)max5=true;if(L.qr){tot.qd++;qrun++;qbest=Math.max(qbest,qrun)}else if(d<t)qrun=0}
+  for(let w=wkS(V.j);w<=t;w=addD(w,7)){let n=0;for(let i=0;i<7;i++)if(getL(u,addD(w,i)).tah)n++;if(n>=7)tahWk7=true}
+  let on=0,cnt=0;for(let i=0;i<7;i++){const d=addD(t,-i);if(d<V.j)break;const L=getL(u,d);on+=PR.filter(([k])=>L.sal[k]==2).length;cnt+=5}
+  $('kpis').innerHTML=[['Série actuelle',st.cur+' j'],['Meilleure série',st.best+' j'],['Istighfar au total',fmt(tot.ist)],["Prières à l'heure (7 j)",cnt?Math.round(on/cnt*100)+' %':'—'],['Pages de Coran',fmt(qi.tot)],['Salawat au total',fmt(tot.sw)],['Nuits de tahajjud',tot.tah]].map(([l,v])=>`<div class="card"><div class="xs mut">${l}</div><div class="big">${v}</div></div>`).join('');
+  const tier=(arr,cur,f)=>`<div class="tiers">${arr.map((x,i)=>`<span class="${i<cur?'d':i===cur?'c':''}">${f(x)}</span>`).join('')}</div>`;
+  $('tiersBox').innerHTML=`
+  <div class="card"><h3>Istighfar</h3><div class="sm mut">Le palier monte après ${HITS} jours où l'objectif est atteint.</div>${tier(IST,V.li,fmt)}<div class="bar"><i style="width:${V.li>=IST.length-1?100:V.hits/HITS*100}%"></i></div><div class="sm" style="margin-top:6px">${V.li>=IST.length-1?'Objectif 5 000 atteint comme palier quotidien':`${V.hits}/${HITS} jours réussis vers ${fmt(IST[V.li+1])}`}</div></div>
+  <div class="card"><h3>Coran</h3><div class="sm mut">Khatma en cours, ${qi.n} page${qi.n>1?'s':''} par jour.</div><div class="big" style="margin:10px 0">Page ${qi.pos}</div><div class="bar"><i style="width:${(qi.pos-1)/NP*100}%"></i></div><div class="sm" style="margin-top:6px">${qi.kh?qi.kh+' khatma(s) terminée(s) · ':''}fin estimée dans ${Math.ceil((NP-qi.pos+1)/qi.n)} jours</div></div>
+  <div class="card"><h3>Tahajjud</h3><div class="sm mut">Nuits par semaine. Le palier monte après une semaine réussie.</div>${tier(TAH,V.lt,x=>x+' n')}<div class="bar"><i style="width:${Math.min(100,V.tn/V.tahT*100)}%"></i></div><div class="sm" style="margin-top:6px">Cette semaine : ${V.tn}/${V.tahT}</div></div>
+  <div class="card"><h3>Sadaqa</h3><div class="sm mut">Jours de don par semaine. Le palier monte après une semaine réussie.</div>${tier(SQ,V.ls,x=>x+' j')}<div class="bar"><i style="width:${Math.min(100,V.qn/V.sqT*100)}%"></i></div><div class="sm" style="margin-top:6px">Cette semaine : ${V.qn}/${V.sqT}</div></div>`;
+  const start=addD(wkS(t),-21);
+  let h=['L','M','M','J','V','S','D'].map(x=>`<div class="hd2">${x}</div>`).join('');
+  for(let i=0;i<28;i++){const d=addD(start,i);if(d>t||d<V.j){h+='<div style="background:var(--card2)"></div>';continue}const s=score(getL(u,d),V.tg(d));h+=`<div title="${esc(longD(d))} : ${s}/100" style="background:color-mix(in srgb,var(--em2) ${Math.max(8,s)}%,var(--card));color:${s>55?'#fff':'var(--mut)'}">${pd(d).getDate()}</div>`}
+  $('heat').innerHTML=h;
+  const B=[['Premier pas','Une première journée notée',tot.ist+tot.sw+tot.sq+tot.tah+tot.qd>0],['Une semaine pleine',"7 jours complets d'affilée",st.best>=7],['Quarante jours',"40 jours complets d'affilée",st.best>=40],['Les 5 000','5 000 istighfar en un jour',max5],['Palier final','Istighfar au palier 5 000',V.li>=IST.length-1],['Compagnon du Coran','30 jours de lecture validés',tot.qd>=30],['Lecteur assidu',"14 jours de Coran d'affilée",qbest>=14],['Khatma','Une khatma terminée',qi.kh>=1],['Gardien de la nuit','Tahajjud 7 nuits sur 7',tahWk7],['Mille salawat','1 000 salawat au total',tot.sw>=1000],['Main généreuse','30 sadaqas au total',tot.sq>=30],['Cent mille','100 000 istighfar au total',tot.ist>=100000]];
+  $('bdg').innerHTML=B.map(([n,d,g])=>`<div class="${g?'got':''}"><b>${n}</b>${d}</div>`).join('');
+}
+
+/* ================= rendu : rappels et réglages ================= */
+function verseAr(v){if(!quran||!v)return '';for(const pg of quran.pages)for(const a of pg)if(a[0]===v[0]&&a[1]===v[1])return a[2];return ''}
+function renderRappels(){
+  if(S.members[me])$('todo').innerHTML=unmet(me).map(([ok,tx])=>`<li class="${ok?'d':''}">${esc(tx)}</li>`).join('');
+  else $('todo').innerHTML='<li>Rejoins le groupe depuis l\'accueil.</li>';
+  $('cats').innerHTML=CATS.map(([k,l])=>`<button data-cat="${k}" aria-pressed="${S.cat===k}">${l}</button>`).join('');
+  const list=OBJ.filter(o=>S.cat==='tous'||o.c===S.cat);
+  $('rl').innerHTML=list.map(o=>`<div class="card">${o.v&&quran?`<span class="ar">${esc(verseAr(o.v))}</span>`:''}${esc(o.t)}<div class="xs mut" style="margin-top:6px">${esc(o.s)}</div></div>`).join('');
+  if(S.mIdx===null)S.mIdx=(Math.floor(Date.now()/864e5)*7)%OBJ.length;
+  const m=OBJ[S.mIdx];
+  $('mCat').textContent=(CATS.find(c=>c[0]===m.c)||['',''])[1];$('mAr').textContent=m.v&&quran?verseAr(m.v):'';$('mTx').textContent=m.t;$('mSrc').textContent=m.s;
+}
+function renderSettings(){
+  const m=S.members[me]||{},ae=document.activeElement,sv=(id,v)=>{if(ae!==$(id))$(id).value=v};
+  if(!$('rQp').options.length){$('rQp').innerHTML=QP.map(x=>`<option value="${x}">${x} page${x>1?'s':''}</option>`).join('');const hrs=Array.from({length:24},(_,i)=>`<option value="${i}">${String(i).padStart(2,'0')} h 00</option>`).join('');$('remH').innerHTML=hrs;$('motH').innerHTML=hrs}
+  sv('rNick',m.nick||'');$('hideSq').checked=!!m.hideSq;sv('rQp',String(qInfo(me).n));sv('rQs',m.qStart||1);
+  const n=P.n||DEFP.n;$('nAdhan').checked=!!n.adhan;$('nQuran').checked=!!n.quran;$('nTah').checked=!!n.tah;$('nGoals').checked=!!n.goals;$('nMotiv').checked=!!n.motiv;
+  sv('remH',String(P.remH??21));sv('motH',String(P.motH??9));
+  const joined=!!S.members[me];document.querySelectorAll('[data-v=reglages] .set:first-child input,[data-v=reglages] .set:first-child select').forEach(e=>e.disabled=!joined);
+}
+const APPURL=location.origin+location.pathname.replace(/index\.html$/,'');
+const PH=[
+ ['fajr','Sobh : lecture du Coran','À Fajr, tes pages du jour'],
+ ['maghrib','Maghrib','Lecture non validée ? Prière à l\'heure ?'],
+ ['isha','Isha','Dernière ligne droite avant de dormir'],
+ ['tah','Tahajjud','Au début du dernier tiers de la nuit'],
+ ['goals','Objectifs du jour','À l\'heure du rappel des objectifs'],
+ ['motiv','Motivation','Un verset ou un hadith chaque jour']];
+const phSel=()=>({fajr:true,maghrib:true,isha:true,tah:false,goals:true,motiv:true,...(P.ph||{})});
+function renderIos(){
+  if(!$('phOpts').children.length)$('phOpts').innerHTML=PH.map(([k,n,d])=>`<label class="tgl"><input type="checkbox" data-ph="${k}" data-live><span>${esc(n)}<small>${esc(d)}</small></span></label>`).join('');
+  const sel=phSel();document.querySelectorAll('[data-ph]').forEach(e=>e.checked=!!sel[e.dataset.ph]);
+}
+function icsText(days){
+  const sel=phSel(),out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Suivi des oeuvres//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Suivi des œuvres'];
+  const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const tx=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+  const fold=l=>{const o=[];let r=l;while(r.length>70){o.push(r.slice(0,70));r=' '+r.slice(70)}o.push(r);return o.join('\r\n')};
+  const stamp=z(new Date());let n=0;
+  const ev=(at,title,desc)=>{if(!at||isNaN(at)||at<new Date())return;n++;const e=new Date(at.getTime()+10*6e4);
+    out.push('BEGIN:VEVENT',`UID:sdo-${stamp}-${n}@suivi-des-oeuvres`,`DTSTAMP:${stamp}`,`DTSTART:${z(at)}`,`DTEND:${z(e)}`,fold('SUMMARY:'+tx(title)),fold('DESCRIPTION:'+tx(desc+'\n\nOuvrir l\'app : '+APPURL)),fold('URL:'+APPURL),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+tx(title)),'TRIGGER:PT0S','END:VALARM','END:VEVENT')};
+  const t=today(),q=S.members[me]?qInfo(me).n:2;
+  for(let i=0;i<days;i++){
+    const d=addD(t,i),T=tday(d),di=Math.floor(pd(d).getTime()/864e5);
+    if(sel.fajr)ev(new Date(T.f.getTime()+5*6e4),'Sobh · ta lecture du jour',`C'est l'heure de Fajr (${hm(T.f)}). Tes ${q} page${q>1?'s':''} de Coran sont prêtes : lis-les et valide avant le Fajr de demain.`);
+    if(sel.maghrib)ev(new Date(T.m.getTime()+5*6e4),'Maghrib · as-tu lu tes pages ?',`Maghrib (${hm(T.m)}). Si ta lecture n'est pas encore validée, c'est le moment. Pense aussi à noter tes prières à l'heure.`);
+    if(sel.isha)ev(new Date(T.i.getTime()+5*6e4),'Isha · dernière ligne droite',`Isha (${hm(T.i)}). Lecture du Coran à valider avant Fajr, salawat et istighfar à compléter si ce n'est pas fait.`);
+    if(sel.tah){const F=tday(addD(d,1)).f;ev(new Date(T.m.getTime()+(F-T.m)*2/3),'Dernier tiers de la nuit',`Le moment de tahajjud et de l'istighfar. Fajr à ${hm(F)}.`)}
+    if(sel.goals){const g=pd(d);g.setHours(P.remH??21,0,0,0);ev(g,'Fais le point sur ta journée','Istighfar, salawat, sadaqa, lecture : coche ce que tu as fait et termine ce qui manque.')}
+    if(sel.motiv){const m=pd(d);m.setHours(P.motH??9,0,0,0);const o=OBJ[(di*5+3)%OBJ.length];ev(m,'Rappel · '+(CATS.find(c=>c[0]===o.c)||['',''])[1],`${o.t}\n(${o.s})`)}
+  }
+  out.push('END:VCALENDAR');return{text:out.join('\r\n')+'\r\n',n};
+}
+async function copy(txt,btn,ok){try{await navigator.clipboard.writeText(txt);const o=btn.textContent;btn.textContent=ok;setTimeout(()=>btn.textContent=o,1800);return true}catch(e){return false}}
+function renderAll(){
+  for(const k in pCache)delete pCache[k];
+  render();
+}
+function render(){
+  renderHero();renderPrayers();renderRappels();
+  if(!S.ready)return;
+  const joined=!!S.members[me];
+  $('join').hidden=joined;$('todayMain').style.display=joined?'':'none';
+  $('whoTop').textContent=joined?nameOf(me):'Réglages';$('sideWho').textContent=joined?'Connecté : '+nameOf(me):(demo?'Mode aperçu':'');
+  if(joined)renderToday();
+  renderQuran();renderGroup();renderProg();renderSettings();renderIos();
+}
+
+/* ================= rappels et notifications ================= */
+function toast(msg){
+  const el=$('toast');el.innerHTML=`<b>Rappel</b><br>${esc(msg).replace(/\n/g,'<br>')}<br><button id="tClose">D'accord</button>`;el.style.display='block';
+  $('tClose').onclick=()=>el.style.display='none';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',20000);
+}
+async function notify(msg){
+  toast(msg);
+  if(dk&&dk.notification&&dkNotif==='granted'){try{await dk.notification.show({body:msg.slice(0,300)})}catch(e){}}
+}
+function events(){
+  const t=today(),T=tday(t),n=P.n||DEFP.n,ev=[],joined=!!S.members[me];
+  if(n.adhan)for(const[k,nm]of PR)ev.push([`ad_${k}`,T[k],()=>`C'est l'heure de ${nm} (${hm(T[k])}).`]);
+  if(n.quran&&joined){
+    ev.push(['q_fajr',new Date(T.f.getTime()+6e4),()=>{const q=qInfo(me);return getL(me,t).qr?null:`Sobh : ta lecture du jour est prête, ${pgRange(q.pos,q.n)}. À valider avant le Fajr de demain.`}]);
+    for(const[k,nm]of[['m','Maghrib'],['i','Isha']])ev.push([`q_${k}`,new Date(T[k].getTime()+5*6e4),()=>{const q=qInfo(me);return getL(me,qday()).qr?null:`${nm} est passé et ta lecture n'est pas encore validée (${pgRange(q.pos,q.n)}). Elle doit l'être avant Fajr, ${hm(qDeadline(qday()))}.`}]);
+  }
+  if(n.tah){const y=tday(addD(t,-1));ev.push(['tah',new Date(y.m.getTime()+(T.f-y.m)*2/3),()=>`Le dernier tiers de la nuit commence : c'est le moment de tahajjud et de l'istighfar. Fajr à ${hm(T.f)}.`])}
+  if(n.goals&&joined){const d=new Date();d.setHours(P.remH??21,0,0,0);ev.push(['goals',d,()=>{const l=unmet(me).filter(([ok])=>!ok).map(([,x])=>'• '+x);return l.length?'Objectifs du jour encore ouverts :\n'+l.join('\n'):null}])}
+  if(n.motiv){const d=new Date();d.setHours(P.motH??9,0,0,0);ev.push(['motiv',d,()=>{const o=OBJ[(Math.floor(Date.now()/864e5)*5+3)%OBJ.length];return `${o.t} (${o.s})`}])}
+  return ev;
+}
+function tick(){
+  const now=new Date(),t=today(),fired=lsGet('fired',{});
+  if(fired.d!==t){fired.d=t;fired.k={}}
+  for(const[k,at,f]of events()){
+    if(!at||isNaN(at)||fired.k[k])continue;
+    if(now>=at&&now-at<20*6e4){fired.k[k]=1;const m=f();if(m)notify(m)}
+    else if(now-at>=20*6e4)fired.k[k]=1;
+  }
+  lsSet('fired',fired);
+  const left=S.members[me]?unmet(me).filter(([ok])=>!ok).length:0;
+  document.title=(left?'('+left+') ':'')+'Suivi des œuvres';
+  if(dk&&dk.app){try{dk.app.dock.setBadge(left?String(left):'')}catch(e){}}
+  if(dk&&dk.tray&&dkTray==='granted'){const nx=nextPrayer();const ttl=`${nx.n} ${hm(nx.at)}`;if(ttl!==tick.tt){tick.tt=ttl;dk.tray.set({title:ttl,toolTip:`Prochaine prière : ${nx.n} à ${hm(nx.at)}`,click:()=>dk.window.show()}).catch(()=>{})}}
+}
+async function setupPush(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  let ok=false;try{ok='serviceWorker' in navigator&&'Notification' in window&&await Promise.resolve(firebase.messaging.isSupported())}catch(e){}
+  if(!ok){$('permBtn').hidden=true;$('permSt').textContent=ios&&!standalone?"Sur iPhone : ajoute d'abord l'app à l'écran d'accueil (Safari, bouton Partager, « Sur l'écran d'accueil »), puis ouvre-la depuis son icône pour activer les notifications.":"Ce navigateur ne prend pas en charge les notifications.";return}
+  try{swReg=await navigator.serviceWorker.register('sw.js')}catch(e){$('permSt').textContent="Impossible d'activer le service de notifications.";return}
+  messaging=firebase.messaging();
+  messaging.onMessage(p=>{const n=(p&&p.notification)||{};toast(n.body||n.title||'Rappel')});
+  if(Notification.permission==='granted')await saveToken();
+  pushUI();
+}
+function pushUI(){
+  const st=('Notification' in window)?Notification.permission:'denied';
+  $('permBtn').hidden=st==='granted';
+  $('permSt').textContent=st==='granted'?'Notifications activées sur cet appareil.':st==='denied'?"Notifications refusées : réactive-les dans les réglages du téléphone (Notifications, puis l'app).":'';
+}
+async function saveToken(){
+  try{
+    const tok=await messaging.getToken({vapidKey:window.FIREBASE_VAPID_KEY,serviceWorkerRegistration:swReg});
+    if(tok&&me){let tz='Europe/Paris';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+      await db.doc(`data/users/${me}/push`).set({tokens:firebase.firestore.FieldValue.arrayUnion(tok),tz},{merge:true})}
+    return !!tok;
+  }catch(e){$('permSt').textContent="Activation impossible pour l'instant. Réessaie dans un moment.";return false}
+}
+function drawIcon(){
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,'#127a63');g.addColorStop(1,'#0a1f2e');x.fillStyle=g;x.fillRect(0,0,256,256);
+  x.fillStyle='#f3cf7a';x.beginPath();x.arc(118,128,74,0,Math.PI*2);x.fill();
+  x.fillStyle='#0f4a45';x.beginPath();x.arc(146,112,64,0,Math.PI*2);x.fill();
+  x.fillStyle='#f3cf7a';x.beginPath();for(let i=0;i<10;i++){const r=i%2?11:26,a=-Math.PI/2+i*Math.PI/5;x.lineTo(178+r*Math.cos(a),150+r*Math.sin(a))}x.fill();
+  return c.toDataURL('image/png');
+}
+
+/* ================= navigation ================= */
+const navHTML=NAV.map(([k,l])=>`<a href="#${k}" data-nav="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg><span>${l}</span></a>`).join('');
+$('sideNav').innerHTML=navHTML;$('tabs').innerHTML=navHTML;
+const VIEWS=[...NAV.map(n=>n[0]),'reglages'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'accueil';
+  const was=document.body.dataset.view;document.body.dataset.view=v;if(was&&was!==v)window.scrollTo(0,0);drawArc(tday(today()),new Date());
+  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('show',s.dataset.v===v));
+  document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v));
+  if(v==='rappels'&&!quran)loadQuran().then(()=>renderRappels()).catch(()=>{});
+}
+addEventListener('hashchange',route);
+
+/* ================= événements ================= */
+$('sIst').innerHTML=IST.map((x,i)=>`<option value="${i}" ${i===1?'selected':''}>${fmt(x)} par jour${x===5000?' (objectif final)':''}</option>`).join('');
+$('sTah').innerHTML=TAH.map((x,i)=>`<option value="${i}">${x} nuit${x>1?'s':''} par semaine</option>`).join('');
+$('sSq').innerHTML=SQ.map((x,i)=>`<option value="${i}">${x} jour${x>1?'s':''} par semaine</option>`).join('');
+$('sQp').innerHTML=QP.map(x=>`<option value="${x}" ${x===2?'selected':''}>${x} page${x>1?'s':''} par jour</option>`).join('');
+$('joinBtn').onclick=async()=>{
+  const m={nick:$('nick').value.trim().slice(0,24),start:{ist:+$('sIst').value,tah:+$('sTah').value,sq:+$('sSq').value},joined:qday(),hideSq:false,qPages:+$('sQp').value,qStart:1,code:$('jCode').value.trim()};
+  if(!m.nick){$('joinMsg').textContent='Indique ton prénom ou pseudo.';return}
+  if(demo){S.members[me]=m;render();return}
+  if(!db){$('joinMsg').textContent='Connexion indisponible.';return}
+  $('joinBtn').disabled=true;$('joinMsg').textContent='Enregistrement…';
+  try{await db.doc(`members/${me}`).set(m);S.members[me]=m;watchMembers();$('joinMsg').textContent='';render()}
+  catch(e){$('joinMsg').textContent=e&&e.code==='permission-denied'?"Code du groupe incorrect.":"Impossible de rejoindre pour l'instant. Vérifie ta connexion."}
+  $('joinBtn').disabled=false;
+};
+$('istBtn').onclick=()=>{mut(L=>L.ist++);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}const r=document.createElement('span');r.className='ripple';$('istBtn').appendChild(r);setTimeout(()=>r.remove(),650)};
+document.querySelectorAll('[data-ist]').forEach(b=>b.onclick=()=>mut(L=>L.ist+=+b.dataset.ist));
+$('istIn').onchange=e=>{const v=parseInt(e.target.value,10);if(!isNaN(v))mut(L=>L.ist=Math.min(v,99999))};
+$('salList').onclick=e=>{const b=e.target.closest('[data-sal]');if(b)mut(L=>L.sal[b.dataset.sal]=+b.dataset.v)};
+$('tahBtn').onclick=()=>mut(L=>L.tah=!L.tah);
+$('beads').onclick=e=>{const b=e.target.closest('[data-bead]');if(!b)return;const n=+b.dataset.bead;mut(L=>L.sw=L.sw===n?n-1:Math.max(L.sw,n))};
+$('swPlus').onclick=()=>mut(L=>L.sw++);$('swMinus').onclick=()=>mut(L=>L.sw--);
+$('sqPlus').onclick=()=>mut(L=>L.sq++);$('sqMinus').onclick=()=>mut(L=>L.sq--);
+$('prevD').onclick=()=>{S.day=addD(S.day,-1);render()};$('nextD').onclick=()=>{S.day=addD(S.day,1);render()};
+$('pSel').onchange=e=>{S.sel=e.target.value;renderProg()};
+$('mem').onclick=async e=>{
+  const b=e.target.closest('[data-nud]');if(!b)return;const to=b.dataset.nud,i=+b.dataset.i,t=today();
+  S.sent[to+t]=1;b.closest('details').open=false;
+  if(demo){render();sync('Encouragement envoyé');return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try{await db.doc(`nudges/${me}/out/${id}`).set({to,m:i,ts:Date.now()});sync('Encouragement envoyé')}catch(err){delete S.sent[to+t];sync('Encouragement non envoyé',1)}
+  render();
+};
+/* Coran */
+$('qRead').onclick=()=>{const qd=qday(),Q=getL(me,qd),qi=qInfo(me);openReader('day',Q.qr?Q.qr.p:qi.pos,Q.qr?Q.qr.n:qi.n)};
+$('qVal').onclick=validateQuran;$('qVal2').onclick=()=>{validateQuran();$('qVal2').hidden=true};
+$('qJumpBtn').onclick=()=>{const p=parseInt($('qJump').value,10);if(p>=1&&p<=NP)openReader('free',p,1)};
+$('scroller').addEventListener('scroll',()=>{clearTimeout(readerIdx.t);readerIdx.t=setTimeout(readerIdx,80)});
+$('rPrev').onclick=()=>goPage(S.reader.idx-1);$('rNext').onclick=()=>goPage(S.reader.idx+1);
+$('scroller').addEventListener('keydown',e=>{if(!S.reader)return;if(e.key==='ArrowLeft'){e.preventDefault();goPage(S.reader.idx+1)}if(e.key==='ArrowRight'){e.preventDefault();goPage(S.reader.idx-1)}});
+/* prières */
+$('pCity').onchange=e=>{const c=CITIES.find(x=>x[0]===e.target.value);if(c)setPrefs({city:c[0],lat:c[1],lng:c[2]});else{P.city='';$('pCoords').hidden=false;setPrefs({city:''})}};
+$('pLat').onchange=e=>{const v=parseFloat(e.target.value);if(v>=-66&&v<=66)setPrefs({lat:v,city:''})};
+$('pLng').onchange=e=>{const v=parseFloat(e.target.value);if(v>=-180&&v<=180)setPrefs({lng:v,city:''})};
+$('pMeth').onchange=e=>setPrefs({method:e.target.value});
+$('pFa').onchange=e=>{const v=parseFloat(e.target.value);if(v>=8&&v<=21)setPrefs({fa:v})};
+$('pIa').onchange=e=>{const v=parseFloat(e.target.value);if(v>=8&&v<=21)setPrefs({ia:v})};
+$('pAsr').onchange=e=>setPrefs({asr:+e.target.value});
+$('pMosq').onchange=e=>setPrefs({mosq:e.target.value.trim().slice(0,60)});
+$('pUrl').onchange=e=>{const v=e.target.value.trim();if(!v||/^https:\/\/(www\.)?mawaqit\.net\//.test(v))setPrefs({url:v});else sync('Colle un lien qui commence par https://mawaqit.net/',1)};
+$('pOffs').addEventListener('change',e=>{const k=e.target.id.replace('off_','');const v=Math.max(-60,Math.min(60,parseInt(e.target.value,10)||0));setPrefs({off:{...(P.off||{}),[k]:v}})});
+/* rappels */
+$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){S.cat=b.dataset.cat;renderRappels()}};
+$('mNext').onclick=()=>{const list=OBJ.map((o,i)=>i).filter(i=>S.cat==='tous'||OBJ[i].c===S.cat);let n=S.mIdx;while(list.length>1&&n===S.mIdx)n=list[Math.floor(Math.random()*list.length)];S.mIdx=n;renderRappels()};
+/* réglages */
+$('rNick').onchange=e=>setMember({nick:e.target.value.trim().slice(0,24)});
+$('hideSq').onchange=e=>setMember({hideSq:e.target.checked});
+$('rQp').onchange=e=>setMember({qPages:+e.target.value});
+$('rQs').onchange=e=>{const v=parseInt(e.target.value,10);if(v>=1&&v<=NP)setMember({qStart:v})};
+for(const[id,k]of[['nAdhan','adhan'],['nQuran','quran'],['nTah','tah'],['nGoals','goals'],['nMotiv','motiv']])$(id).onchange=e=>setPrefs({n:{...(P.n||DEFP.n),[k]:e.target.checked}});
+$('remH').onchange=e=>setPrefs({remH:+e.target.value});$('motH').onchange=e=>setPrefs({motH:+e.target.value});
+$('cpLink').onclick=async e=>{if(!await copy(APPURL,e.target,'Lien copié')){$('lnkBox').hidden=false;$('lnkBox').value=APPURL;$('lnkBox').select()}};
+$('phOpts').addEventListener('change',e=>{const k=e.target.dataset.ph;if(k)setPrefs({ph:{...phSel(),[k]:e.target.checked}})});
+$('phGo').onclick=()=>{
+  const{text,n}=icsText(+$('phDur').value);
+  if(!n){$('phSt').textContent='Choisis au moins un rappel.';return}
+  try{const url=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));const a=document.createElement('a');a.href=url;a.download='Suivi des oeuvres.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('phSt').textContent=`${n} rappels préparés. Ouvre le fichier et touche « Ajouter tout ».`}
+  catch(e){$('phSt').textContent="Le fichier n'a pas pu être créé. Réessaie."}
+};
+$('testBtn').onclick=()=>notify("Ceci est un rappel de test. Qu'Allah te facilite.");
+$('permBtn').onclick=async()=>{
+  if(!messaging){$('permSt').textContent="Les notifications ne sont pas disponibles ici.";return}
+  const r=await Notification.requestPermission();
+  if(r==='granted'&&await saveToken())toast('Notifications activées. Qu\'Allah te facilite.');
+  pushUI();
+};
+$('logout').onclick=async()=>{try{await auth.signOut()}catch(e){}location.reload()};
+
+/* ================= données ================= */
+function sub(id){
+  if(subs[id]||demo)return;subs[id]=1;
+  db.collection(`logs/${id}/d`).onSnapshot(snap=>{const o=S.logs[id]||{};snap.docs.forEach(d=>{if(id===me&&(pend[d.id]||busy[d.id]))return;o[d.id]=d.data()});S.logs[id]=o;render()},()=>{});
+  if(id!==me&&me)try{db.collection(`nudges/${id}/out`).where('to','==',me).onSnapshot(snap=>{S.nud[id]=snap.docs.map(d=>d.data());render()},()=>{})}catch(e){}
+}
+async function names(){}
+function startDemo(){
+  demo=true;me='moi';$('demo').style.display='block';
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const t=today(),mk=(id,nick,st,ago,q,qp)=>{S.members[id]={nick,start:st,joined:addD(t,-ago),hideSq:id==='ex2',qPages:qp,qStart:1};const o={};let pos=1;
+    for(let i=ago;i>=1;i--){const d=addD(t,-i),sal={};PR.forEach(([k])=>sal[k]=rnd()<q?2:rnd()<.6?1:0);const read=rnd()<q;o[d]={ist:Math.round((rnd()*.5+q*.8)*IST[Math.min(7,st.ist+Math.floor((ago-i)/9))]/10)*10,sal,tah:rnd()<q-.35,sw:Math.min(14,Math.round(rnd()*4+q*9)),sq:rnd()<q-.4?1:0,qr:read?{p:pos,n:qp,ts:Date.now()}:null};if(read)pos+=qp}
+    o[t]={ist:id==='moi'?420:Math.round(rnd()*2000),sal:{f:2,d:2,a:id==='moi'?0:2,m:0,i:0},tah:id==='ex1',sw:id==='moi'?4:10,sq:id==='ex1'?1:0,qr:id==='ex1'?{p:pos,n:qp,ts:Date.now()}:null};S.logs[id]=o};
+  mk('moi','Toi (exemple)',{ist:1,tah:0,sq:0},12,.75,2);mk('ex1','Tyrone (exemple)',{ist:2,tah:1,sq:1},20,.9,4);mk('ex2','Yassine (exemple)',{ist:0,tah:0,sq:0},9,.6,1);
+  S.nud.ex1=[{to:'moi',m:1,ts:Date.now()-3600e3}];
+  S.ready=true;render();
+}
+function watchMembers(){
+  if(watchMembers.on)return;watchMembers.on=1;
+  db.collection('members').onSnapshot(snap=>{
+    const ms={};snap.docs.forEach(d=>ms[d.id]=d.data());
+    if(S.members[me]&&!ms[me])ms[me]=S.members[me];
+    S.members=ms;S.ready=true;
+    for(const id in ms)sub(id);render();tick();
+  },()=>sync('Impossible de charger le groupe',1));
+}
+let aMode='in';
+function authUI(){
+  $('aGo').textContent=aMode==='in'?'Se connecter':'Créer mon compte';
+  $('aSwitch').textContent=aMode==='in'?'Pas encore de compte ? Créer un compte':'Déjà un compte ? Se connecter';
+  $('aPass').autocomplete=aMode==='in'?'current-password':'new-password';
+  $('aReset').hidden=aMode!=='in';
+}
+const authErr=e=>({'auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'Aucun compte avec cet e-mail.','auth/email-already-in-use':'Un compte existe déjà avec cet e-mail : connecte-toi.','auth/weak-password':'Mot de passe trop court (6 caractères minimum).','auth/invalid-email':'Adresse e-mail invalide.','auth/popup-blocked':'Fenêtre bloquée : utilise plutôt ton e-mail.','auth/popup-closed-by-user':'Connexion annulée.','auth/network-request-failed':'Pas de connexion internet.','auth/too-many-requests':'Trop de tentatives, réessaie plus tard.'}[e&&e.code]||'Connexion impossible. Réessaie.');
+function setupAuth(){
+  authUI();
+  $('aSwitch').onclick=()=>{aMode=aMode==='in'?'up':'in';$('aMsg').textContent='';authUI()};
+  $('aForm').onsubmit=async e=>{e.preventDefault();$('aMsg').textContent='';$('aGo').disabled=true;
+    try{const m=$('aMail').value.trim(),pw=$('aPass').value;if(aMode==='in')await auth.signInWithEmailAndPassword(m,pw);else await auth.createUserWithEmailAndPassword(m,pw)}
+    catch(err){$('aMsg').textContent=authErr(err)}$('aGo').disabled=false};
+  $('aReset').onclick=async()=>{const m=$('aMail').value.trim();if(!m){$('aMsg').textContent="Écris ton e-mail d'abord.";return}
+    try{await auth.sendPasswordResetEmail(m);$('aMsg').textContent='E-mail de réinitialisation envoyé.'}catch(err){$('aMsg').textContent=authErr(err)}};
+  $('aGoogle').onclick=async()=>{$('aMsg').textContent='';try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(err){$('aMsg').textContent=authErr(err)}};
+}
+(async()=>{
+  P={...P,...lsGet('prefs',{})};P.n={...DEFP.n,...(P.n||{})};P.off={...DEFP.off,...(P.off||{})};
+  route();render();
+  const cfg=window.FIREBASE_CONFIG;
+  if(!window.firebase||!cfg||!cfg.apiKey||/A_REMPLACER/.test(cfg.apiKey)){startDemo();$('demo').firstChild.textContent="Mode aperçu : l'app n'est pas encore reliée à sa base (voir le guide d'installation).";return}
+  firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();
+  setupAuth();
+  auth.onAuthStateChanged(async u=>{
+    if(!u){$('auth').classList.add('on');return}
+    $('auth').classList.remove('on');me=u.uid;$('acct').textContent=u.email||'';
+    db.doc(`data/users/${me}/prefs`).get().then(s=>{if(s.exists){const d=s.data();P={...P,...d,n:{...DEFP.n,...(d.n||{})},off:{...DEFP.off,...(d.off||{})}};lsSet('prefs',P);renderAll()}}).catch(()=>{});
+    try{const s=await db.doc('members/'+me).get();if(s.exists){S.members[me]=s.data();watchMembers()}else{S.ready=true;render()}}
+    catch(e){sync('Connexion à la base impossible',1)}
+    setupPush();
+  });
+})();
+setInterval(()=>{const t=today();if(S.day>t)S.day=t;tick();renderHero();if(S.ready&&!document.querySelector('section.show input:focus'))render()},30000);
+const arcRO=new ResizeObserver(()=>drawArc(tday(today()),new Date()));arcRO.observe($('arc'));
+setInterval(()=>{const now=new Date(),nx=nextPrayer();$('nextIn').textContent=dur(nx.at-now)},5000);
+}
+</script>
+</body>
+</html>

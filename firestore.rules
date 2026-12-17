@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function isMember() {
+      return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+    // Le code du groupe est rangé dans config/group, illisible par l'app :
+    // seules ces règles peuvent le consulter.
+    function groupCode() {
+      return get(/databases/$(database)/documents/config/group).data.code;
+    }
+
+    match /config/{doc} {
+      allow read, write: if false;
+    }
+
+    // Fiches membres : visibles par les membres, chacun ne modifie que la sienne.
+    match /members/{uid} {
+      allow get: if isMember() || isMe(uid);
+      allow list: if isMember();
+      allow create: if isMe(uid) && request.resource.data.code == groupCode();
+      allow update: if isMe(uid) && request.resource.data.code == resource.data.code;
+      allow delete: if isMe(uid);
+    }
+
+    // Suivi quotidien : lu par les membres, écrit seulement par son auteur.
+    match /logs/{uid}/d/{day} {
+      allow read: if isMember();
+      allow write: if isMember() && isMe(uid);
+    }
+
+    // Encouragements : chacun écrit dans son propre dossier.
+    match /nudges/{uid}/out/{id} {
+      allow read: if isMember();
+      allow write: if isMember() && isMe(uid);
+    }
+
+    // Réglages privés (ville, mosquée) et jetons de notification : propriétaire seulement.
+    match /data/users/{uid}/{doc} {
+      allow read, write: if isMe(uid);
+    }
+  }
+}
