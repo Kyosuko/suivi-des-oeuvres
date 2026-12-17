@@ -201,6 +201,7 @@ section[data-v]{display:none}section[data-v].show{display:block;animation:fade .
 .verse p{margin:4px 0 0}
 </style>
 <section data-v="accueil">
+  <div id="boot" class="card" style="max-width:580px;margin:0 auto 20px"><b id="bootT">Chargement de ton suivi…</b><p class="sm mut" id="bootD" style="margin:6px 0 0"></p></div>
   <div id="join" class="card" hidden>
     <h2>Rejoindre le groupe</h2>
     <p class="mut">Ton suivi sera visible par les autres membres, et tu verras le leur. Commence au palier qui te correspond : l'objectif monte tout seul quand tu tiens le rythme.</p>
@@ -213,7 +214,7 @@ section[data-v]{display:none}section[data-v].show{display:block;animation:fade .
     <label for="jCode">Code du groupe</label><input id="jCode" maxlength="40" placeholder="Donné par la personne qui t'a invité" autocomplete="off">
     <p style="margin-top:18px"><button class="btn pri" id="joinBtn">Rejoindre</button> <span id="joinMsg" class="sm mut"></span></p>
   </div>
-  <div id="todayMain">
+  <div id="todayMain" style="display:none">
     <div class="daynav">
       <button id="prevD" aria-label="Jour précédent">‹</button>
       <div id="dayLbl"></div>
@@ -708,11 +709,11 @@ async function flush(d){
   if(busy[d]){pend[d]=setTimeout(()=>flush(d),400);return}
   delete pend[d];busy[d]=1;const L=getL(me,d);
   try{await db.doc(`logs/${me}/d/${d}`).set({ist:L.ist,istT:lv(me).tg(d),sal:L.sal,tah:!!L.tah,sw:L.sw,sq:L.sq,qr:L.qr||null,t:Date.now()});sync('Enregistré')}
-  catch(e){sync("L'enregistrement a échoué : vérifie ta connexion",1)}
+  catch(e){sync("Non enregistré : "+dbErr(e),1)}
   busy[d]=0;
 }
 function mutD(d,fn){
-  if(!me||!S.members[me])return;
+  if(!me||!S.members[me]){toast(S.ready?"Rejoins d'abord le groupe (en haut de l'accueil).":"Ton suivi n'est pas encore chargé.");return}
   const L=getL(me,d);fn(L);
   L.ist=Math.max(0,L.ist|0);L.sw=Math.max(0,L.sw|0);L.sq=Math.max(0,L.sq|0);
   (S.logs[me]||(S.logs[me]={}))[d]=L;save(d);render();
@@ -991,7 +992,7 @@ function render(){
   renderHero();renderPrayers();renderRappels();
   if(!S.ready)return;
   const joined=!!S.members[me];
-  $('join').hidden=joined;$('todayMain').style.display=joined?'':'none';
+  $('boot').hidden=true;$('join').hidden=joined;$('todayMain').style.display=joined?'':'none';
   $('whoTop').textContent=joined?nameOf(me):'Réglages';$('sideWho').textContent=joined?'Connecté : '+nameOf(me):(demo?'Mode aperçu':'');
   if(joined)renderToday();
   renderQuran();renderGroup();renderProg();renderSettings();renderIos();
@@ -1089,7 +1090,7 @@ $('joinBtn').onclick=async()=>{
   if(!db){$('joinMsg').textContent='Connexion indisponible.';return}
   $('joinBtn').disabled=true;$('joinMsg').textContent='Enregistrement…';
   try{await db.doc(`members/${me}`).set(m);S.members[me]=m;watchMembers();$('joinMsg').textContent='';render()}
-  catch(e){$('joinMsg').textContent=e&&e.code==='permission-denied'?"Code du groupe incorrect.":"Impossible de rejoindre pour l'instant. Vérifie ta connexion."}
+  catch(e){$('joinMsg').textContent=e&&e.code==='permission-denied'?"Code du groupe incorrect. Si tu es l'administrateur, vérifie que le document config/group existe avec un champ code (texte) et que les règles sont publiées.":dbErr(e)}
   $('joinBtn').disabled=false;
 };
 $('istBtn').onclick=()=>{mut(L=>L.ist++);try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}const r=document.createElement('span');r.className='ripple';$('istBtn').appendChild(r);setTimeout(()=>r.remove(),650)};
@@ -1172,6 +1173,14 @@ function startDemo(){
   S.nud.ex1=[{to:'moi',m:1,ts:Date.now()-3600e3}];
   S.ready=true;render();
 }
+function dbErr(e){
+  const c=(e&&e.code)||'';
+  return c==='permission-denied'?"La base refuse l'accès. Vérifie que le contenu de firestore.rules est bien publié (console Firebase > Firestore > Règles > Publier).":
+    c==='failed-precondition'||c==='not-found'?"La base Firestore n'est pas encore créée (console Firebase > Firestore Database > Créer une base de données).":
+    c==='unavailable'?"Impossible de joindre la base : vérifie ta connexion internet, puis recharge l'app.":
+    "Erreur de la base"+(c?` (${c})`:'')+". Recharge l'app.";
+}
+function bootErr(e){$('boot').hidden=false;$('bootT').textContent='Ton suivi ne peut pas se charger';$('bootD').textContent=dbErr(e);sync('Erreur de chargement',1)}
 function watchMembers(){
   if(watchMembers.on)return;watchMembers.on=1;
   db.collection('members').onSnapshot(snap=>{
@@ -1179,7 +1188,7 @@ function watchMembers(){
     if(S.members[me]&&!ms[me])ms[me]=S.members[me];
     S.members=ms;S.ready=true;
     for(const id in ms)sub(id);render();tick();
-  },()=>sync('Impossible de charger le groupe',1));
+  },e=>{if(!S.ready)bootErr(e);else sync(dbErr(e),1)});
 }
 let aMode='in';
 function authUI(){
@@ -1211,7 +1220,7 @@ function setupAuth(){
     $('auth').classList.remove('on');me=u.uid;$('acct').textContent=u.email||'';
     db.doc(`data/users/${me}/prefs`).get().then(s=>{if(s.exists){const d=s.data();P={...P,...d,n:{...DEFP.n,...(d.n||{})},off:{...DEFP.off,...(d.off||{})}};lsSet('prefs',P);renderAll()}}).catch(()=>{});
     try{const s=await db.doc('members/'+me).get();if(s.exists){S.members[me]=s.data();watchMembers()}else{S.ready=true;render()}}
-    catch(e){sync('Connexion à la base impossible',1)}
+    catch(e){bootErr(e)}
     setupPush();
   });
 })();
